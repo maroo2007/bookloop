@@ -15,13 +15,13 @@ TRUNCATE TABLE users;
 SET FOREIGN_KEY_CHECKS = 1;
 
 INSERT INTO users (id, name, email, phone, password_hash, role, is_blocked, created_at) VALUES
-(1, 'BookLoop Admin', 'admin@ecu.edu.eg', '01000000000', '$2y$10$x6gMKDBEeSjwXCqoGMAEDOG1ac4g1sJUzjDWHEv2Thka41oMoq5.e', 'admin', 0, '2024-08-20 09:00:00'),
-(2, 'Mariam Adel', 'mariam.adel@ecu.edu.eg', '01012345678', '$2y$10$.HT.iS3vOP64O0OKoS4Ugueb/ZsgurY2iai97wp.Q7nniwxmHoZ/G', 'student', 0, '2024-09-02 10:15:00'),
-(3, 'Omar Khaled', 'omar.khaled@ecu.edu.eg', '01123456789', '$2y$10$FytAXyGLQUt2Gq0xhfyWmugsnmj4fzBCsr7.U6KuoFb7cDq.sFkha', 'student', 0, '2024-09-03 12:40:00'),
-(4, 'Youssef Hassan', 'youssef.hassan@ecu.edu.eg', '01234567890', '$2y$10$mHmunLzAwmjIVJRh4ncV8OilCyVfqn55xCVirtViwzYoKJa6y9w8e', 'student', 0, '2024-09-05 18:05:00'),
-(5, 'Nour El-Sayed', 'nour.elsayed@ecu.edu.eg', '01098765432', '$2y$10$CcqYyLeyn0uK5GO8sdEJCOPnLTBNSG02xzPvzhlto5Zp4yzeXSXkW', 'student', 0, '2025-02-01 11:30:00'),
-(6, 'Salma Mahmoud', 'salma.mahmoud@ecu.edu.eg', '01555123456', '$2y$10$gfLSpqTx8iIhY81zUPd6yuRmKh3Mj5Z4LPoNc0j5IxfjMVDW.HMfi', 'student', 0, '2025-09-10 09:45:00'),
-(7, 'Karim Fathy', 'karim.fathy@ecu.edu.eg', '01187654321', '$2y$10$g0.xUCa64Iwy9xGiP/IpP.8CJHvko9iJ4Oxy6k/19iIOeqtV4MOlO', 'student', 0, '2025-09-12 14:20:00');
+(1, 'BookLoop Admin', 'admin@ecu.edu.eg', '01000000000', '$2y$10$RwCtEYwnvZns8qat6fvbc.krGA2ym5Ctrfs3/vlxlGf5q5JInzghq', 'admin', 0, '2024-08-20 09:00:00'),
+(2, 'Mariam Adel', 'mariam.adel@ecu.edu.eg', '01012345678', '$2y$10$M91EuFwjESDTZd2VqSsqauco9c9K2AUPqAjLpe1x9Aw3ED.6rkgg.', 'student', 0, '2024-09-02 10:15:00'),
+(3, 'Omar Khaled', 'omar.khaled@ecu.edu.eg', '01123456789', '$2y$10$uPLbl1aeki4fWM2EpyTsy.rwie6cqrcUTt4PSXkbqnC.ut9TZmFGC', 'student', 0, '2024-09-03 12:40:00'),
+(4, 'Youssef Hassan', 'youssef.hassan@ecu.edu.eg', '01234567890', '$2y$10$JWtC2iGybYcsyVxaM2D8pOcxiSrYurcutSVeWj0AgmeBjOQ6e11va', 'student', 0, '2024-09-05 18:05:00'),
+(5, 'Nour El-Sayed', 'nour.elsayed@ecu.edu.eg', '01098765432', '$2y$10$6IkSm3C2R27YgASxMZb2euxYaznXR4DJgHdcpJ3UyhU0//LgBUTPK', 'student', 0, '2025-02-01 11:30:00'),
+(6, 'Salma Mahmoud', 'salma.mahmoud@ecu.edu.eg', '01555123456', '$2y$10$gVbw0pbiC8vva7KC.lzQxuk/VdFrNiE9stKNU56mz65A/pG9KeeKe', 'student', 0, '2025-09-10 09:45:00'),
+(7, 'Karim Fathy', 'karim.fathy@ecu.edu.eg', '01187654321', '$2y$10$YSa62uOmHKfuWGt/xHGZQOq.d3xfd4ym0b8KNUSY5fsrUyQBevK8K', 'student', 0, '2025-09-12 14:20:00');
 INSERT INTO pickup_points (id, name, description, is_active) VALUES
 (1, 'Faculty library entrance', 'Main door of the central library, by the noticeboard.', 1),
 (2, 'Main cafeteria', 'Ground floor, the tables next to the juice counter.', 1),
