@@ -23,6 +23,21 @@ $current = fn(string $prefix) => ($prefix === '/' ? $path === '/' : str_starts_w
 <meta property="og:image" content="<?= e(url('img/og.png')) ?>">
 <meta name="theme-color" content="#c8f43a">
 <link rel="icon" href="<?= e(url('img/favicon.svg')) ?>" type="image/svg+xml">
+<?php if (!empty($scripts3d)): ?>
+<script>
+  // Start the 3D worker as early as possible (three.js downloads in parallel with the page).
+  // books3d.js picks it up later; 'hello' is remembered in case it arrives first.
+  (function () {
+    try {
+      if (!('transferControlToOffscreen' in HTMLCanvasElement.prototype)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var w = new Worker(<?= json_encode(url('js/books3d-worker.js') . '?v=' . filemtime(dirname(__DIR__, 3) . '/public/js/books3d-worker.js')) ?>, { type: 'module' });
+      w.addEventListener('message', function (e) { if (e.data && e.data.type === 'hello') w.bookloopHello = true; });
+      window.bookloopWorker = w;
+    } catch (e) {}
+  })();
+</script>
+<?php endif; ?>
 <link rel="preload" href="<?= e(url('fonts/bricolage-grotesque-latin.woff2')) ?>" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap/bootstrap.min.css')) ?>">
 <link rel="stylesheet" href="<?= e(asset('vendor/bootstrap-icons/bootstrap-icons.min.css')) ?>">

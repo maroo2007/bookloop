@@ -244,3 +244,6 @@ self.onmessage = (e) => {
     self.postMessage({ type: 'error', kind: m.kind, message: String(err && err.message || err) });
   }
 };
+
+// three.js is loaded and the message handler is set: the page can send the scenes now.
+self.postMessage({ type: 'hello' });

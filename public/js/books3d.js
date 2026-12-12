@@ -234,7 +234,7 @@ function attach(kind, host, section) {
   return { offscreen: canvas.transferControlToOffscreen(), w, h, dpr: pixelRatio(w, h), box, visible };
 }
 
-async function startHero(host) {
+async function startHero(host, workerReady) {
   let books = [];
   try { books = JSON.parse(host.dataset.books || '[]'); } catch (e) {}
   const fallback = [
@@ -262,6 +262,7 @@ async function startHero(host) {
     ? [[-0.24, 150, -12, 24, 0], [0.24, 165, 10, -26, 0.8], [0.0, 125, -18, 10, -1.2], [0.36, 120, 14, -10, -2], [-0.36, 130, -8, 30, -3]]
     : [[0.157, 0.18, -12, 22, 0.6], [0.357, -0.12, 8, -28, 1], [0.0, -0.36, -20, 40, -1], [0.429, 0.4, 14, -10, -2], [-0.129, 0.42, -8, 30, -3]];
 
+  await workerReady;
   const a = attach('hero', host, host.closest('.hero') || host);
   const transfer = [a.offscreen, side, top];
   drawn.forEach((d) => transfer.push(d.cover, d.spine));
@@ -269,7 +270,7 @@ async function startHero(host) {
          books: drawn, side, top, spots, mobile, reduced }, transfer);
 }
 
-async function startPassport(host) {
+async function startPassport(host, workerReady) {
   let book = null, stamps = [];
   try { book = JSON.parse(host.dataset.book || 'null'); stamps = JSON.parse(host.dataset.stamps || '[]'); } catch (e) {}
   const info = { title: book ? book.title : 'BookLoop', author: book ? book.author : '', code: book ? book.code : 'CS201', tint: 'lime' };
@@ -278,6 +279,7 @@ async function startPassport(host) {
   const spine = await bitmap(drawSpine(info));
   const side = await bitmap(drawPages(false));
   const top = await bitmap(drawPages(true));
+  await workerReady;
   const a = attach('passport', host, host.closest('section') || host);
   post({ type: 'init', kind: 'passport', canvas: a.offscreen, w: a.w, h: a.h, dpr: a.dpr, box: a.box, visible: a.visible,
          page, cover, spine, side, top, reduced }, [a.offscreen, page, cover, spine, side, top]);
@@ -285,17 +287,23 @@ async function startPassport(host) {
 
 (async function boot() {
   if (!supported()) return; // the passport keeps its plain list; the hero stays as it is
-  // Let the curtain and headings finish first.
-  await Promise.race([window.bookloopSettled || Promise.resolve(), new Promise((r) => setTimeout(r, 2500))]);
-  await fontsReady();
 
-  worker = new Worker(new URL('./books3d-worker.js', import.meta.url), { type: 'module' });
+  // Start the worker straight away, so three.js downloads and compiles on its own thread
+  // while the page and its headings are still loading. The books fly in as soon as possible.
+  // Usually already created in <head> by the layout; otherwise create it now.
+  worker = window.bookloopWorker || new Worker(new URL('./books3d-worker.js', import.meta.url), { type: 'module' });
+  let workerUp;
+  const workerReady = new Promise((r) => (workerUp = r));
+  if (worker.bookloopHello) workerUp();
   worker.onmessage = (e) => {
     const m = e.data;
+    if (m.type === 'hello') workerUp();
     if (m.type === 'ready' && m.kind === 'passport' && hosts.passport) hosts.passport.host.classList.add('has-3d');
     if (m.type === 'error') console.warn('BookLoop 3D (' + m.kind + ') off:', m.message);
   };
   worker.onerror = (e) => console.warn('BookLoop 3D worker failed:', e.message);
+
+  await fontsReady(); // the jackets are drawn with the site's fonts
 
   window.addEventListener('scroll', sendView, { passive: true });
   window.addEventListener('resize', remeasure);
@@ -305,11 +313,12 @@ async function startPassport(host) {
     post({ type: 'pointer', x: (e.clientX / window.innerWidth - 0.5) * 2, y: (e.clientY / window.innerHeight - 0.5) * 2 });
   }, { passive: true });
 
-  await idle();
+  // Jackets are drawn while three.js is still downloading; they are sent once the worker is up.
   const heroHost = document.querySelector('[data-hero-3d]');
-  if (heroHost) await startHero(heroHost).catch((e) => console.warn('BookLoop hero 3D off:', e));
+  if (heroHost) await startHero(heroHost, workerReady).catch((e) => console.warn('BookLoop hero 3D off:', e));
 
+  // The passport is further down the page: built when the page is quiet.
   const passportHost = document.querySelector('[data-passport-3d]');
-  if (passportHost) { await idle(); await startPassport(passportHost).catch((e) => console.warn('BookLoop passport 3D off:', e)); }
+  if (passportHost) { await idle(); await startPassport(passportHost, workerReady).catch((e) => console.warn('BookLoop passport 3D off:', e)); }
   sendView();
 })();

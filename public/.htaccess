@@ -14,3 +14,21 @@ RewriteRule ^ index.php [QSA,L]
     Header set X-Content-Type-Options nosniff
   </FilesMatch>
 </IfModule>
+
+# Smaller downloads: compress text files (three.js shrinks from ~700 KB to ~170 KB).
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# Repeat visits load the libraries, fonts and images from the browser cache.
+# CSS and JS carry a ?v= version in their URL, so a new upload is picked up right away.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+</IfModule>
