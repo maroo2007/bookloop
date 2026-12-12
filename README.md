@@ -81,7 +81,7 @@ InfinityFree runs PHP 8 and MySQL for free. It has no cron jobs and no Composer,
 7. **HTTPS:** vPanel > *Free SSL Certificates* if your subdomain is not on HTTPS yet.
 8. Open your site and log in with a seed account below.
 
-The root `.htaccess` serves everything from `public/` and blocks `app/`, `config/`, `vendor/`, `database/`, `deploy/`, `storage/` and `tests/` from the browser.
+The root `.htaccess` sends every URL to `public/`, so `app/`, `config/`, Composer's `vendor/`, `database/` and the rest can never be opened from a browser.
 
 ## Seed logins
 
