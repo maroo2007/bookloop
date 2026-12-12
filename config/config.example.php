@@ -34,4 +34,8 @@ define('UPLOAD_MAX_SIDE', 1200);             // resize uploads to max 1200 px (N
 // Show PHP errors while developing. Set to false for the demo.
 define('APP_DEBUG', false);
 
+// Hosts without cron jobs (InfinityFree): true makes the site run cron.php itself,
+// at most every 5 minutes, after a visitor's page is sent. Keep false when a real cron runs it.
+define('WEB_CRON', false);
+
 date_default_timezone_set('Africa/Cairo');

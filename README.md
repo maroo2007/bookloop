@@ -68,6 +68,21 @@ With `SMTP_HOST` empty, every email is written to `storage/mail.log`, which is h
 
 `cron.php` refuses to run from a browser.
 
+## Deploy on InfinityFree (free)
+
+InfinityFree runs PHP 8 and MySQL for free. It has no cron jobs and no Composer, so the site runs its own scheduled jobs (`WEB_CRON`) and the upload includes the `vendor/` libraries.
+
+1. **Account:** sign up at https://www.infinityfree.com and create a hosting account with a free subdomain (for example `bookloop.infinityfreeapp.com`). Wait until it shows *Active*.
+2. **PHP version:** in the control panel (vPanel), set PHP to 8.2 or newer if there is a choice.
+3. **Database:** vPanel > *MySQL Databases* > create a database named `bookloop`. Note the hostname, database name, username and password shown there.
+4. **Tables and sample data:** vPanel > *phpMyAdmin* next to the database > *Import* > choose `database/install_hosted.sql` > *Go*. (Import it again any time to reset the demo.)
+5. **Files:** build the upload zip with `php deploy/build-infinityfree-zip.php` (after `composer install`; it writes `bookloop-infinityfree.zip` next to the project folder, with `vendor/` and `config/config.php` taken from `config/config.infinityfree.php`). Open *Online File Manager*, go into `htdocs`, delete the default `index2.html` if there is one, upload the zip and *Extract* it there. The `htdocs` folder must contain `app/`, `public/`, `vendor/`, `.htaccess` and the rest directly (not inside a `bookloop/` folder). With an FTP client (FileZilla) you can upload the extracted folder's contents into `htdocs` instead.
+6. **Config:** edit `htdocs/config/config.php` and fill the 5 values marked `FILL` (database host, name, user, password, and `BASE_URL` = your site address with `https://`, no trailing slash).
+7. **HTTPS:** vPanel > *Free SSL Certificates* if your subdomain is not on HTTPS yet.
+8. Open your site and log in with a seed account below.
+
+The root `.htaccess` serves everything from `public/` and blocks `app/`, `config/`, `vendor/`, `database/`, `deploy/`, `storage/` and `tests/` from the browser.
+
 ## Seed logins
 
 All of this is sample data for the demo: the people, books, photos and sales are made up.

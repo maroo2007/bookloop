@@ -1,0 +1,11 @@
+# Used when the web root is the project folder itself (shared hosting such as InfinityFree,
+# or http://localhost/bookloop/ on XAMPP). Everything is served from public/, and the
+# application, config and libraries can never be opened from a browser.
+Options -Indexes
+RewriteEngine On
+
+RewriteRule ^(app|config|database|deploy|storage|tests|vendor)(/|$) - [F,L]
+RewriteRule ^(cron\.php|composer\.(json|lock)|[^/]+\.md|\.git.*)$ - [F,L]
+
+RewriteCond %{REQUEST_URI} !/public/
+RewriteRule ^(.*)$ public/$1 [L]

@@ -157,4 +157,24 @@ $router->get('/admin/sales', 'AdminController@sales');
 $router->get('/admin/reports', 'ReportController@monthlyForm');
 $router->post('/admin/reports', 'ReportController@monthly');
 
+// Web cron (hosts without cron jobs): run cron.php at most every 5 minutes, after the
+// page has been sent, so the visitor never waits for it.
+if (defined('WEB_CRON') && WEB_CRON) {
+    $stamp = $root . '/storage/cron.last';
+    if (!is_file($stamp) || filemtime($stamp) < time() - 300) {
+        @touch($stamp);
+        register_shutdown_function(function () use ($root) {
+            if (function_exists('fastcgi_finish_request')) {
+                fastcgi_finish_request();
+            }
+            define('BOOKLOOP_WEB_CRON', true);
+            try {
+                require $root . '/cron.php';
+            } catch (Throwable $e) {
+                error_log('BookLoop web cron: ' . $e->getMessage());
+            }
+        });
+    }
+}
+
 $router->dispatch($method, $_SERVER['REQUEST_URI']);

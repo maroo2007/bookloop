@@ -37,6 +37,11 @@ Class, method, table and column names follow `BookLoop_Full_Project_Spec.md` Sec
 - `NotificationService::shared()` returns the one subject that `index.php` and `cron.php` attach the observers to, so controllers can call `notify()` without passing it around.
 - `UserNotifier` skips a pickup reminder if the same reminder was sent in the last 3 hours. The 5-minute cron window already prevents duplicates; this also keeps TC-37 correct when cron is run twice by hand within a minute.
 
+## Deployment (InfinityFree)
+
+- **Web cron:** InfinityFree has no cron jobs (and blocks outside cron services). With `WEB_CRON` set to true in `config.php`, `public/index.php` runs `cron.php` itself at most every 5 minutes, after a visitor's page has been sent. Holds are released and reminders sent as long as the site gets visits; on a server with a real cron, leave `WEB_CRON` false and schedule `cron.php` as before. The timer actor in the use-case diagram stays the same; only how it is triggered changes.
+- Root `.htaccess` so the project folder can be the web root; `database/install_hosted.sql` (schema + seed without `CREATE DATABASE`) for hosts that create the database for you; `config/config.infinityfree.php` template.
+
 ## Behaviour details
 
 - A Sold book keeps the **seller** as `owner_id` until the buyer relists it (Section 5: "My bought books … not owned by them yet").
