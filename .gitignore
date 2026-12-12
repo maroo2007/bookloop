@@ -1,0 +1,9 @@
+/vendor/
+/config/config.php
+/public/uploads/*
+!/public/uploads/.gitkeep
+!/public/uploads/.htaccess
+!/public/uploads/seed/
+/storage/*.log
+.DS_Store
+Thumbs.db

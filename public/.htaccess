@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Real files (css, js, images, uploads) are served as they are.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Everything else goes to the front controller.
+RewriteRule ^ index.php [QSA,L]
+
+# Never run scripts from the uploads folder.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(php|phtml|phar)$">
+    Header set X-Content-Type-Options nosniff
+  </FilesMatch>
+</IfModule>
