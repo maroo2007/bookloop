@@ -1,10 +1,10 @@
 BookLoop - Phase 2 delivery
 ===========================
 
-BookLoop_SRS_v2.pdf / .docx (30 pages)
+BookLoop_SRS_v2.pdf / .docx (33 pages)
   The SRS (IEEE template) version 2.0: the Phase 1 SRS updated to match the built system.
 
-BookLoop_Phase2_Report.pdf / .docx (49 pages)
+BookLoop_Phase2_Report.pdf / .docx (50 pages)
   1  Introduction
   2  Changes from SRS 1.0 to SRS 2.0
   3  Use case diagram, ERD, class diagram (updated)
