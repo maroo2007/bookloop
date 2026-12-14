@@ -1,0 +1,121 @@
+Issue ID,Parent ID,Issue Type,Summary,Description,Priority,Assignee,Status,Sprint,Labels
+E1,,Epic,Accounts and roles,System feature 4.1 in the SRS (REQ-1 to REQ-5).,High,,In Progress,,bookloop
+E2,,Epic,Book listings,System feature 4.2 in the SRS (REQ-6 to REQ-9).,High,,In Progress,,bookloop
+E3,,Epic,Search and browse,System feature 4.3 in the SRS (REQ-10 to REQ-12).,High,,In Progress,,bookloop
+E4,,Epic,Holds and pickups,System feature 4.4 in the SRS (REQ-13 to REQ-19).,High,,In Progress,,bookloop
+E5,,Epic,Book passport and ratings,System feature 4.5 in the SRS (REQ-20 to REQ-23).,High,,In Progress,,bookloop
+E6,,Epic,Wish wall,System feature 4.6 in the SRS (REQ-24 to REQ-26).,High,,In Progress,,bookloop
+E7,,Epic,Notifications,System feature 4.7 in the SRS (REQ-27 to REQ-29).,High,,In Progress,,bookloop
+E8,,Epic,Reports,System feature 4.8 in the SRS (REQ-30 to REQ-32).,High,,In Progress,,bookloop
+E9,,Epic,Administration,System feature 4.9 in the SRS (REQ-33 to REQ-37).,High,,In Progress,,bookloop
+E10,,Epic,Phase 1 SRS and analysis models,"Phase 1 deliverable: the SRS (IEEE template) with use case, activity, ERD, SSD, sequence and class diagrams (SRS sections 1-6 and Appendix B).",High,,Done,,phase-1
+US-1,E1,Story,US-1: Register with my university email,"As a guest, I want to register with my university email, so that I can buy and sell books.
+SRS: feature 4.1 Accounts and roles (REQ-1 to REQ-5). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-2,E1,Story,US-2: Log in and log out,"As a student, I want to log in and log out, so that only I can use my account.
+SRS: feature 4.1 Accounts and roles (REQ-1 to REQ-5). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-3,E1,Story,US-3: Edit my profile and phone number,"As a student, I want to edit my profile and phone number, so that buyers and sellers can reach me.
+SRS: feature 4.1 Accounts and roles (REQ-1 to REQ-5). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-4,E1,Story,US-4: Change my password,"As a student, I want to change my password, so that I can keep my account safe.
+SRS: feature 4.1 Accounts and roles (REQ-1 to REQ-5). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-5,E2,Story,US-5: List a book with its details and photos,"As a seller, I want to list a book with title, author, edition, course code, condition, price and photos, so that buyers can see exactly what I'm selling.
+SRS: feature 4.2 Book listings (REQ-6 to REQ-9). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-6,E2,Story,US-6: Edit or delete my listing,"As a seller, I want to edit or delete my listing, so that I can fix mistakes or remove a book I've sold elsewhere.
+SRS: feature 4.2 Book listings (REQ-6 to REQ-9). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-7,E2,Story,US-7: Get a suggested price,"As a seller, I want the site to suggest a price, so that I don't overprice or underprice my book.
+SRS: feature 4.2 Book listings (REQ-6 to REQ-9). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+US-8,E3,Story,"US-8: Search by title, author or course code","As a guest, I want to search by title, author or course code, so that I can find the book for my course.
+SRS: feature 4.3 Search and browse (REQ-10 to REQ-12). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-9,E3,Story,US-9: Filter results by condition and price,"As a guest, I want to filter results by condition and price, so that I can find a copy that fits my budget.
+SRS: feature 4.3 Search and browse (REQ-10 to REQ-12). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-10,E3,Story,"US-10: Open a book's page with photos, details and seller rating","As a guest, I want to open a book's page with photos, details and seller rating, so that I can decide whether to buy it.
+SRS: feature 4.3 Search and browse (REQ-10 to REQ-12). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-11,E4,Story,US-11: Hold a book,"As a buyer, I want to hold a book, so that nobody else takes it before I collect it.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-12,E4,Story,US-12: Choose a pickup point and time on campus,"As a buyer, I want to choose a pickup point and time on campus, so that the seller knows when to meet me.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-13,E4,Story,US-13: Reschedule the pickup,"As a buyer or seller, I want to reschedule the pickup, so that a late lab doesn't cancel the sale.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-14,E4,Story,US-14: Cancel a hold,"As a buyer, I want to cancel a hold, so that the book goes back to other students if I change my mind.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-15,E4,Story,US-15: Confirm the sale after pickup,"As a seller, I want to confirm the sale after pickup, so that the book is marked as sold.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-16,E4,Story,"US-16: See my holds, orders and sales history","As a student, I want to see my holds, orders and sales history, so that I can keep track of everything.
+SRS: feature 4.4 Holds and pickups (REQ-13 to REQ-19). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-17,E5,Story,US-17: Leave a note for the next owner when I confirm a sale,"As a seller, I want to leave a note for the next owner when I confirm a sale, so that my tips about the course are passed on.
+SRS: feature 4.5 Book passport and ratings (REQ-20 to REQ-23). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-18,E5,Story,US-18: Read a book's passport,"As a guest, I want to read a book's passport, so that I can see its history and the notes of past owners.
+SRS: feature 4.5 Book passport and ratings (REQ-20 to REQ-23). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-19,E5,Story,US-19: Rate the other person after a sale,"As a buyer or seller, I want to rate the other person after a sale, so that reliable students stand out.
+SRS: feature 4.5 Book passport and ratings (REQ-20 to REQ-23). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+US-20,E6,Story,US-20: Post a wish for a book nobody has listed,"As a student, I want to post a wish for a book nobody has listed, so that I'm told when someone lists it.
+SRS: feature 4.6 Wish wall (REQ-24 to REQ-26). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-21,E6,Story,US-21: Delete my wish,"As a student, I want to delete my wish, so that I stop getting alerts after I've found the book.
+SRS: feature 4.6 Wish wall (REQ-24 to REQ-26). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+US-22,E7,Story,US-22: Get an email when someone holds my book,"As a seller, I want an email when someone holds my book, so that I can prepare for the pickup.
+SRS: feature 4.7 Notifications (REQ-27 to REQ-29). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-23,E7,Story,US-23: Get a reminder 2 hours before a pickup,"As a buyer or seller, I want a reminder 2 hours before a pickup, so that I don't forget to show up.
+SRS: feature 4.7 Notifications (REQ-27 to REQ-29). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-24,E7,Story,US-24: Get an email when a wished book is listed,"As a student, I want an email when a book matching my wish is listed, so that I can hold it before someone else does.
+SRS: feature 4.7 Notifications (REQ-27 to REQ-29). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-25,E7,Story,US-25: See a notification bell on the site,"As a student, I want a notification bell on the site, so that I can see alerts without opening my email.
+SRS: feature 4.7 Notifications (REQ-27 to REQ-29). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+US-26,E8,Story,US-26: Get a PDF receipt after a sale,"As a buyer, I want a PDF receipt after a sale, so that I have proof of what I paid.
+SRS: feature 4.8 Reports (REQ-30 to REQ-32). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-27,E8,Story,US-27: Download a book's passport as a PDF,"As a student, I want to download a book's passport as a PDF, so that I can keep the notes.
+SRS: feature 4.8 Reports (REQ-30 to REQ-32). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+US-28,E8,Story,US-28: Get a monthly PDF report,"As an admin, I want a monthly PDF report (books sold, most requested courses, most active sellers), so that I can see how the site is used.
+SRS: feature 4.8 Reports (REQ-30 to REQ-32). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-29,E9,Story,"US-29: Search, view, block and delete users","As an admin, I want to search, view, block and delete users, so that I can remove people who misuse the site.
+SRS: feature 4.9 Administration (REQ-33 to REQ-37). Implementation planned for Phase 2.",High,,To Do,,phase-2
+US-30,E9,Story,US-30: Remove a listing,"As an admin, I want to remove a listing, so that fake or offensive books disappear.
+SRS: feature 4.9 Administration (REQ-33 to REQ-37). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-31,E9,Story,US-31: Manage the list of pickup points,"As an admin, I want to manage the list of pickup points, so that students only meet at safe, known places.
+SRS: feature 4.9 Administration (REQ-33 to REQ-37). Implementation planned for Phase 2.",Medium,,To Do,,phase-2
+US-32,E9,Story,US-32: See all sales,"As an admin, I want to see all sales, so that I can deal with complaints.
+SRS: feature 4.9 Administration (REQ-33 to REQ-37). Implementation planned for Phase 2.",Low,,To Do,,phase-2
+T1,E1,Task,Write requirements and use cases: Accounts and roles,"SRS reference: REQ-1 to REQ-5; UC-1, UC-2, UC-5
+Acceptance criteria: Requirements use ""shall""; each use case has actors, preconditions, basic and alternative flows.",High,Aly Saad,Done,BL Sprint 1 - Phase 1,phase-1
+T2,E2,Task,Write requirements and use cases: Book listings,"SRS reference: REQ-6 to REQ-9; UC-6
+Acceptance criteria: Listing data, 1 to 5 photos, edit/delete rules and suggested price specified.",High,Haneen Hossam,Done,BL Sprint 1 - Phase 1,phase-1
+T3,E3,Task,Write requirements and use cases: Search and browse,"SRS reference: REQ-10 to REQ-12; UC-3, UC-4
+Acceptance criteria: Search, filters and the book page (with passport) specified.",High,Aly Saad,Done,BL Sprint 1 - Phase 1,phase-1
+T4,E4,Task,Write requirements and use cases: Holds and pickups,"SRS reference: REQ-13 to REQ-19; UC-7, UC-8, UC-9, UC-10, UC-14, UC-22
+Acceptance criteria: 48-hour hold, pickup point and time, reschedule, cancel, confirm sale and automatic expiry specified.",High,Sherif Mohamed Samir,Done,BL Sprint 1 - Phase 1,phase-1
+T5,E5,Task,Write requirements and use cases: Book passport and ratings,"SRS reference: REQ-20 to REQ-23; UC-11, UC-13
+Acceptance criteria: Passport entry per sale, passport display and one rating per side per sale specified.",High,Abdelhamid Farid,Done,BL Sprint 1 - Phase 1,phase-1
+T6,E6,Task,Write requirements and use cases: Wish wall,"SRS reference: REQ-24 to REQ-26; UC-12
+Acceptance criteria: Post wish, match alert and delete wish specified.",High,Abdelhamid Farid,Done,BL Sprint 1 - Phase 1,phase-1
+T7,E7,Task,Write requirements and use cases: Notifications,"SRS reference: REQ-27 to REQ-29; UC-15, UC-23, UC-24
+Acceptance criteria: Hold emails, 2-hour pickup reminder and notification bell specified.",High,Salma Ashraf,Done,BL Sprint 1 - Phase 1,phase-1
+T8,E8,Task,Write requirements and use cases: Reports,"SRS reference: REQ-30 to REQ-32; UC-16, UC-21
+Acceptance criteria: PDF receipt, PDF passport and monthly admin report specified.",High,Nour Mohei,Done,BL Sprint 1 - Phase 1,phase-1
+T9,E9,Task,Write requirements and use cases: Administration,"SRS reference: REQ-33 to REQ-37; UC-17, UC-18, UC-19, UC-20
+Acceptance criteria: User management, blocking, listing removal, pickup points and sales view specified.",High,Karim Sherif,Done,BL Sprint 1 - Phase 1,phase-1
+T10,E10,Task,"Write SRS sections 1 to 3 (introduction, overall description, interfaces)","SRS reference: SRS sections 1, 2 and 3
+Acceptance criteria: Purpose, scope, user classes, environment, constraints and interfaces written.",High,Nour Mohei,Done,BL Sprint 1 - Phase 1,phase-1
+T11,E10,Task,Write non-functional requirements and business rules,"SRS reference: SRS sections 5 and 6; NFR-1 to NFR-14; BR-1 to BR-9
+Acceptance criteria: Every NFR is measurable; 9 business rules listed.",High,Salma Ashraf,Done,BL Sprint 1 - Phase 1,phase-1
+T12,E10,Task,Draw the use case diagram,"SRS reference: SRS B.1, Figure 1
+Acceptance criteria: 24 use cases; actors Guest, Student, Admin, Timer and Email service; include and extend relations shown.",High,Karim Sherif,Done,BL Sprint 1 - Phase 1,phase-1
+T13,E10,Task,Draw activity diagram: buying a book,"SRS reference: SRS B.3, Figure 2
+Acceptance criteria: Swimlanes Buyer, System and Seller; availability decision, fork for email and 48-hour timer, sale and cancel paths.",High,Marwan Mohamed Ahmed,Done,BL Sprint 1 - Phase 1,phase-1
+T14,E10,Task,Draw activity diagram: listing a book,"SRS reference: SRS B.3, Figure 3
+Acceptance criteria: Swimlanes Seller and System; validation loop, save as Listed, wish wall check and notification.",High,Marwan Mohamed Ahmed,Done,BL Sprint 1 - Phase 1,phase-1
+T15,E10,Task,Design the database: ERD and table specification,"SRS reference: SRS B.4, Figure 4
+Acceptance criteria: Nine tables with primary and foreign keys; ERD relations match the tables.",High,Sherif Mohamed Samir,Done,BL Sprint 1 - Phase 1,phase-1
+T16,E10,Task,Draw system sequence diagram: Hold book,"SRS reference: SRS B.5, Figure 5
+Acceptance criteria: Hold book SSD with alt frame for available and not available.",High,Ahmed Hesham,Done,BL Sprint 1 - Phase 1,phase-1
+T17,E10,Task,Draw system sequence diagram: Confirm sale,"SRS reference: SRS B.5, Figure 6
+Acceptance criteria: Confirm sale SSD with opt frame for the rating.",High,Menna Amr,Done,BL Sprint 1 - Phase 1,phase-1
+T18,E10,Task,Draw sequence diagram: Hold book,"SRS reference: SRS B.5, Figure 7
+Acceptance criteria: Objects Student, Book, Hold and Notification; message names match the class diagram methods.",High,Haneen Hossam,Done,BL Sprint 1 - Phase 1,phase-1
+T19,E10,Task,Draw sequence diagram: Confirm sale,"SRS reference: SRS B.5, Figure 8
+Acceptance criteria: Objects Student, Book, Hold and Sale; message names match the class diagram methods.",High,Abdelhamid Farid,Done,BL Sprint 1 - Phase 1,phase-1
+T20,E10,Task,Draw the class diagram,"SRS reference: SRS B.6, Figure 9
+Acceptance criteria: Abstract User with Student and Admin; Book composed of 1..5 BookPhoto; multiplicity on every association.",High,Aly Saad,Done,BL Sprint 1 - Phase 1,phase-1
+T21,E10,Task,"Check traceability between requirements, use cases and diagrams","SRS reference: REQ-1 to REQ-37; UC-1 to UC-24
+Acceptance criteria: Every REQ maps to a use case; the 24 use cases in the diagram match the 24 descriptions.",High,Menna Amr,Done,BL Sprint 1 - Phase 1,phase-1
+T22,E10,Task,"Assemble, review and print the final SRS","SRS reference: Whole SRS (IEEE template)
+Acceptance criteria: All 9 figures inserted, table of contents correct, printed with the rubric.",High,Marwan Mohamed Ahmed,Done,BL Sprint 1 - Phase 1,phase-1
+T23,E10,Task,"Set up the Jira project, backlog and sprint","SRS reference: Jira project SCRUM (Bookloop)
+Acceptance criteria: 10 epics, 32 user stories in the product backlog and 23 Phase 1 tasks assigned.",High,Menna Amr,Done,BL Sprint 1 - Phase 1,phase-1

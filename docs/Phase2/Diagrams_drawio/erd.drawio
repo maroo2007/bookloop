@@ -1,0 +1,75 @@
+<mxfile host="Electron">
+  <diagram name="ERD" id="erd">
+    <mxGraphModel dx="971" dy="558" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;users&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;name&lt;br&gt;email (unique)&lt;br&gt;phone&lt;br&gt;password_hash&lt;br&gt;role (student, admin)&lt;br&gt;is_blocked&lt;br&gt;created_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="148" width="190" x="330" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;books&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK owner_id&lt;br&gt;title&lt;br&gt;author&lt;br&gt;edition&lt;br&gt;course_code&lt;br&gt;book_condition&lt;br&gt;price&lt;br&gt;status&lt;br&gt;created_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="190" x="690" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;book_photos&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK book_id&lt;br&gt;file_path&lt;/div&gt;" vertex="1">
+          <mxGeometry height="73" width="170" x="1010" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;pickup_points&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;name&lt;br&gt;description&lt;br&gt;is_active&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="170" x="10" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;holds&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK book_id&lt;br&gt;FK buyer_id&lt;br&gt;FK seller_id&lt;br&gt;FK pickup_point_id&lt;br&gt;pickup_time&lt;br&gt;reschedule_count&lt;br&gt;status&lt;br&gt;created_at&lt;br&gt;expires_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="178" width="210" x="330" y="460" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;sales&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK hold_id (unique)&lt;br&gt;price&lt;br&gt;passport_note&lt;br&gt;sold_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="190" x="710" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;ratings&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK sale_id&lt;br&gt;rater_role (buyer, seller)&lt;br&gt;stars&lt;br&gt;created_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="190" x="1030" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;wishes&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK student_id&lt;br&gt;title&lt;br&gt;course_code&lt;br&gt;created_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="170" x="10" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;notifications&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;PK id&lt;br&gt;FK user_id&lt;br&gt;message&lt;br&gt;is_read&lt;br&gt;created_at&lt;/div&gt;" vertex="1">
+          <mxGeometry height="103" width="170" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="c3" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0;exitY=0.2;exitDx=0;exitDy=0;entryX=1;entryY=0.55;entryDx=0;entryDy=0;" target="c10" value="posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c3" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=0.541;entryY=-0.029;entryDx=0;entryDy=0;entryPerimeter=0;" target="c11" value="receives">
+          <mxGeometry relative="1" x="-0.2771" as="geometry">
+            <Array as="points">
+              <mxPoint x="131.97" y="228.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c3" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.27;entryDx=0;entryDy=0;" target="c4" value="owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c4" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.4;entryDx=0;entryDy=0;" target="c5" value="has">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="c3" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="c7" value="buyer_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="c3" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" target="c7" value="seller_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="c4" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.15;entryDx=0;entryDy=0;" target="c7" value="book_id">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="747" y="486.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c6" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.55;entryDx=0;entryDy=0;" target="c7" value="pickup_point_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" edge="1" parent="1" source="c7" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToOne;exitX=1;exitY=0.6;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c8" value="hold_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" edge="1" parent="1" source="c8" style="html=1;rounded=0;endFill=0;startFill=0;startArrow=ERmandOne;endArrow=ERzeroToMany;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="c9" value="sale_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

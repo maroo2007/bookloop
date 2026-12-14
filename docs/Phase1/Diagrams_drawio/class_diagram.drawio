@@ -1,0 +1,179 @@
+<mxfile host="Electron">
+  <diagram name="Class diagram" id="class_diagram">
+    <mxGraphModel dx="1688" dy="970" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;&lt;i&gt;User&lt;/i&gt; {abstract}&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- name: string&lt;br&gt;- email: string&lt;br&gt;- phone: string&lt;br&gt;- passwordHash: string&lt;br&gt;- isBlocked: bool&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ login(email, password): bool&lt;br&gt;+ logout(): void&lt;br&gt;+ updateProfile(name, phone): void&lt;br&gt;+ changePassword(oldPw, newPw): bool&lt;br&gt;+ getNotifications(): Notification[]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="199" width="270" x="380" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Notification&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- message: string&lt;br&gt;- isRead: bool&lt;br&gt;- createdAt: DateTime&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ send(): void&lt;br&gt;+ markRead(): void&lt;/div&gt;" vertex="1">
+          <mxGeometry height="124" width="200" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Student&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;nbsp;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ listBook(details, photos): Book&lt;br&gt;+ editListing(book, details): void&lt;br&gt;+ deleteListing(book): void&lt;br&gt;+ holdBook(book, point, time): Hold&lt;br&gt;+ countActiveHolds(): int&lt;br&gt;+ reschedulePickup(hold, time): bool&lt;br&gt;+ cancelHold(hold): void&lt;br&gt;+ confirmSale(book, note): Sale&lt;br&gt;+ postWish(title, courseCode): Wish&lt;br&gt;+ deleteWish(wish): void&lt;br&gt;+ rate(sale, stars): Rating&lt;/div&gt;" vertex="1">
+          <mxGeometry height="214" width="260" x="330" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Admin&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;nbsp;&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ searchUsers(text): User[]&lt;br&gt;+ blockUser(user): void&lt;br&gt;+ deleteUser(user): void&lt;br&gt;+ removeListing(book): void&lt;br&gt;+ addPickupPoint(name, description): PickupPoint&lt;br&gt;+ viewAllSales(from, to): Sale[]&lt;br&gt;+ generateMonthlyReport(month): string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="154" width="280" x="810" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Wish&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- title: string&lt;br&gt;- courseCode: string&lt;br&gt;- createdAt: DateTime&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ matches(book): bool&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="200" x="9.97" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Hold&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- pickupTime: DateTime&lt;br&gt;- rescheduleCount: int&lt;br&gt;- status: string&lt;br&gt;- createdAt: DateTime&lt;br&gt;- expiresAt: DateTime&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ reschedule(time): bool&lt;br&gt;+ cancel(): void&lt;br&gt;+ expire(): void&lt;br&gt;+ complete(note): Sale&lt;/div&gt;" vertex="1">
+          <mxGeometry height="184" width="250" x="305" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Book&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- title: string&lt;br&gt;- author: string&lt;br&gt;- edition: string&lt;br&gt;- courseCode: string&lt;br&gt;- condition: string&lt;br&gt;- price: float&lt;br&gt;- status: string&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ isAvailable(): bool&lt;br&gt;+ placeHold(buyer, point, time): Hold&lt;br&gt;+ confirmSale(note): Sale&lt;br&gt;+ setStatus(status): void&lt;br&gt;+ getPassport(): Sale[]&lt;br&gt;+ suggestPrice(): float&lt;/div&gt;" vertex="1">
+          <mxGeometry height="244" width="250" x="723" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;BookPhoto&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- filePath: string&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="79" width="160" x="1140" y="670" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;PickupPoint&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- name: string&lt;br&gt;- description: string&lt;br&gt;- isActive: bool&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="190" x="9.97" y="700" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Sale&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- price: float&lt;br&gt;- passportNote: string&lt;br&gt;- soldAt: DateTime&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;+ generateReceipt(): string&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="250" x="305" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=2;overflow=fill;fontSize=11;" value="&lt;p style=&quot;margin:0;text-align:center;&quot;&gt;&lt;b&gt;Rating&lt;/b&gt;&lt;/p&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;- id: int&lt;br&gt;- raterRole: string&lt;br&gt;- stars: int&lt;br&gt;- createdAt: DateTime&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;&quot;&gt;&lt;div style=&quot;text-align:left;padding-left:4px;&quot;&gt;&amp;nbsp;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="109" width="190" x="760" y="950" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c5" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c6" style="endArrow=block;endFill=0;endSize=12;html=1;rounded=0;exitX=0;exitY=0.39;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitPerimeter=0;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="c3" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" target="c4" value="receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" connectable="0" parent="c16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" connectable="0" parent="c16" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c5" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.4;exitDx=0;exitDy=0;entryX=1;entryY=0.45;entryDx=0;entryDy=0;" target="c7" value="posts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" connectable="0" parent="c19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" connectable="0" parent="c19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="c5" style="endArrow=none;html=1;rounded=0;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="c8" value="buyer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" connectable="0" parent="c22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" connectable="0" parent="c22" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c5" style="endArrow=none;html=1;rounded=0;exitX=0.65;exitY=1;exitDx=0;exitDy=0;entryX=0.65;entryY=0;entryDx=0;entryDy=0;" target="c8" value="seller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" connectable="0" parent="c25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" connectable="0" parent="c25" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c5" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.9;exitDx=0;exitDy=0;entryX=0.2;entryY=0;entryDx=0;entryDy=0;" target="c9" value="owns">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" connectable="0" parent="c28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" connectable="0" parent="c28" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c9" style="endArrow=none;html=1;rounded=0;exitX=0;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.38;entryDx=0;entryDy=0;" target="c8" value="has">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" connectable="0" parent="c31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" connectable="0" parent="c31" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" source="c9" style="endArrow=none;startArrow=diamondThin;startFill=1;startSize=14;html=1;rounded=0;exitX=1;exitY=0.1;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="c10" value="contains">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" connectable="0" parent="c34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c36" connectable="0" parent="c34" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1..5" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="c11" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.4;exitDx=0;exitDy=0;entryX=0;entryY=0.42;entryDx=0;entryDy=0;" target="c8" value="hosts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" connectable="0" parent="c37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c39" connectable="0" parent="c37" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..*" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c8" style="endArrow=none;html=1;rounded=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="c12" value="results in">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c41" connectable="0" parent="c40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c42" connectable="0" parent="c40" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..1" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" source="c12" style="endArrow=none;html=1;rounded=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.45;entryDx=0;entryDy=0;" target="c13" value="receives">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" connectable="0" parent="c43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="1" vertex="1">
+          <mxGeometry relative="1" x="-0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c45" connectable="0" parent="c43" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];labelBackgroundColor=#ffffff;" value="0..2" vertex="1">
+          <mxGeometry relative="1" x="0.75" as="geometry">
+            <mxPoint y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,165 @@
+<mxfile host="Electron">
+  <diagram name="Activity: buy a book" id="activity_buy_book">
+    <mxGraphModel dx="817" dy="628" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="swimlane;startSize=30;html=1;" value="Buyer" vertex="1">
+          <mxGeometry height="1040" width="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="c3" style="ellipse;html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="115" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Open the book and click Hold" vertex="1">
+          <mxGeometry height="40" width="170" x="45" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Choose pickup point and time" vertex="1">
+          <mxGeometry height="40" width="170" x="45" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Check the book" vertex="1">
+          <mxGeometry height="40" width="170" x="45" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="c3" style="rhombus;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="110" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="c3" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Pay cash" vertex="1">
+          <mxGeometry height="40" width="170" x="45" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="swimlane;startSize=30;html=1;" value="System" vertex="1">
+          <mxGeometry height="1040" width="400" x="260" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="c4" style="rhombus;html=1;" value="" vertex="1">
+          <mxGeometry height="40" width="40" x="130" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Show error message" vertex="1">
+          <mxGeometry height="40" width="100" x="290" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="c4" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="325" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Show pickup points and times" vertex="1">
+          <mxGeometry height="40" width="170" x="65" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Create hold, book becomes On hold" vertex="1">
+          <mxGeometry height="40" width="210" x="95" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="c4" style="html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="300" x="50" y="437" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Email the seller" vertex="1">
+          <mxGeometry height="40" width="140" x="50" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Start 48-hour timer" vertex="1">
+          <mxGeometry height="40" width="140" x="210" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="c4" style="html=1;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="6" width="300" x="50" y="557" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Release hold, book back to Listed" vertex="1">
+          <mxGeometry height="40" width="200" x="90" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="c4" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="335" y="755" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" parent="c4" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Mark book Sold, add passport entry" vertex="1">
+          <mxGeometry height="40" width="220" x="90" y="910" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" parent="c4" style="ellipse;html=1;shape=endState;fillColor=#000000;strokeColor=#000000;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="185" y="985" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="swimlane;startSize=30;html=1;" value="Seller" vertex="1">
+          <mxGeometry height="1040" width="260" x="660" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="c5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Meet the buyer at the pickup point" vertex="1">
+          <mxGeometry height="40" width="200" x="30" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="c5" style="rounded=1;whiteSpace=wrap;html=1;arcSize=40;" value="Confirm sale" vertex="1">
+          <mxGeometry height="40" width="170" x="45" y="830" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c6" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c7" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c8" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c9" value="[else]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c9" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c8" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c11" value="[listed and buyer has under 3 holds]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" source="c11" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c12" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c13" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="130" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" source="c13" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c14" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;exitX=0.2333;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" target="c15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="c14" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;exitX=0.7667;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;" target="c16" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="c15" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;exitX=0.5;exitY=1;entryX=0.2333;entryY=0;entryDx=0;entryDy=0;" target="c17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" edge="1" parent="1" source="c16" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;exitX=0.5;exitY=1;entryX=0.7667;entryY=0;entryDx=0;entryDy=0;" target="c17" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" edge="1" parent="1" source="c17" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c18" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="620" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c40" edge="1" parent="1" source="c18" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c19" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c41" edge="1" parent="1" source="c19" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c20" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c42" edge="1" parent="1" source="c20" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c21" value="[not as described]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c43" edge="1" parent="1" source="c21" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c22" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c44" edge="1" parent="1" source="c20" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c23" value="[as described]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c45" edge="1" parent="1" source="c23" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c46" edge="1" parent="1" source="c24" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c25" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="790" y="930" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c47" edge="1" parent="1" source="c25" style="endArrow=open;endFill=0;html=1;rounded=0;edgeStyle=none;" target="c26" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

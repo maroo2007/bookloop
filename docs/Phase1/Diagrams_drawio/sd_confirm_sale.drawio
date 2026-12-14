@@ -1,0 +1,71 @@
+<mxfile host="Electron">
+  <diagram name="Sequence diagram: Confirm sale" id="sd_confirm_sale">
+    <mxGraphModel dx="560" dy="322" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c3" parent="1" style="shape=umlLifeline;participant=umlActor;verticalAlign=top;spacingTop=40;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=60;" value="&lt;br&gt;Seller" vertex="1">
+          <mxGeometry height="410" width="40" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value=":Student" vertex="1">
+          <mxGeometry height="410" width="110" x="165" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value=":Book" vertex="1">
+          <mxGeometry height="410" width="110" x="355" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value=":Hold" vertex="1">
+          <mxGeometry height="410" width="110" x="545" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=0;collapsible=0;recursiveResize=0;outlineConnect=0;size=40;" value=":Sale" vertex="1">
+          <mxGeometry height="410" width="110" x="735" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" source="c3" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;exitX=0.5;exitY=0.1951;exitDx=0;exitDy=0;entryX=0.5;entryY=0.1951;entryDx=0;entryDy=0;" target="c4" value="confirmSale(book, note)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="c4" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;exitX=0.5;exitY=0.2683;exitDx=0;exitDy=0;entryX=0.5;entryY=0.2683;entryDx=0;entryDy=0;" target="c5" value="confirmSale(note)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" source="c5" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;exitX=0.5;exitY=0.3415;exitDx=0;exitDy=0;entryX=0.5;entryY=0.3415;entryDx=0;entryDy=0;" target="c6" value="complete(note)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="c6" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;exitX=0.5;exitY=0.4146;exitDx=0;exitDy=0;entryX=0.5;entryY=0.4146;entryDx=0;entryDy=0;" target="c7" value="«create» Sale(price, note)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="c7" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;curved=0;exitX=0.5;exitY=0.4756;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5244;entryDx=0;entryDy=0;" target="c7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="830" y="214.996" />
+              <mxPoint x="830" y="235.004" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="generateReceipt()" vertex="1">
+          <mxGeometry height="20" width="129" x="836" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c7" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=0.5854;exitDx=0;exitDy=0;entryX=0.5;entryY=0.5854;entryDx=0;entryDy=0;" target="c6" value="sale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c6" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=0.6463;exitDx=0;exitDy=0;entryX=0.5;entryY=0.6463;entryDx=0;entryDy=0;" target="c5" value="sale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="c5" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;endArrow=block;endFill=1;curved=0;exitX=0.5;exitY=0.7073;exitDx=0;exitDy=0;entryX=0.5;entryY=0.7561;entryDx=0;entryDy=0;" target="c5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="450" y="309.993" />
+              <mxPoint x="450" y="330.001" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=11;" value="setStatus(&quot;Sold&quot;)" vertex="1">
+          <mxGeometry height="20" width="129" x="456" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" edge="1" parent="1" source="c5" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=0.8171;exitDx=0;exitDy=0;entryX=0.5;entryY=0.8171;entryDx=0;entryDy=0;" target="c4" value="sale">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" edge="1" parent="1" source="c4" style="html=1;verticalAlign=bottom;rounded=0;exitPerimeter=0;entryPerimeter=0;dashed=1;endArrow=open;endFill=0;exitX=0.5;exitY=0.878;exitDx=0;exitDy=0;entryX=0.5;entryY=0.878;entryDx=0;entryDy=0;" target="c3" value="receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
