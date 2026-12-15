@@ -144,12 +144,13 @@ The seed's Active hold is created relative to import time and expires 48 hours l
 
 - Scheduled job by hand: `php cron.php` (prints `expired: N, reminders: N`). With `WEB_CRON` true this also happens on page visits.
 - Load test for NFR-1: `php database/generate_books.php` adds 5,000 books; `php database/generate_books.php --remove` deletes them.
+- Course deliverables: `docs/Phase1/` and `docs/Phase2/` (SRS v1 and v2, Phase 2 report, presentation, draw.io diagrams, Jira backlog). The code follows the class, sequence and ER diagrams there.
 - Test cases: `tests/TEST_CASES.md` (48 cases with steps and data). Changes against the diagrams: `CHANGES.md`. Open questions: `QUESTIONS.md`.
 - Don't run `database/build_seed.php` unless the seed has to change: it redraws the cover photos (needs Windows fonts) and rewrites `seed.sql` and `install_hosted.sql`.
 
 ## Rules if you change or commit anything
 
 - Don't rename classes, methods, tables or columns: they are graded against the team's UML diagrams. Anything that must differ goes in `CHANGES.md`.
-- Commits are made **only** as `Marwan <marwanapk28@gmail.com>` (set it with `git config user.name "Marwan"` and `git config user.email "marwanapk28@gmail.com"` in the repo). **No `Co-Authored-By` lines and no mention of Claude** in commit messages or the repo: the owner wants to be the only contributor.
+- Commits are made **only** as `Marwan <marwanapk28@gmail.com>` (set it with `git config user.name "Marwan"` and `git config user.email "marwanapk28@gmail.com"` in the repo). **No `Co-Authored-By` lines and no AI attribution in commit messages**: the owner wants to be the only author and contributor of the repo.
 - Never commit `config/config.php`, `vendor/`, `storage/*.log` or uploaded photos (`.gitignore` already excludes them).
 - Only push to GitHub if the person asks.
