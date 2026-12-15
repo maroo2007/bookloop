@@ -40,6 +40,8 @@ Front-end motion: GSAP (ScrollTrigger, SplitText), Lenis smooth scroll and three
 
 Patterns: Layered 3-tier, MVC, Front Controller (`public/index.php`), **Singleton** (`Database`), **Factory Method** (`UserFactory`), **Observer** (`NotificationService` with `UserNotifier` and `WishMatcher`).
 
+**Running it offline on another laptop (for the discussion):** see [RUN_LOCALLY.md](RUN_LOCALLY.md), written so another Claude session can follow it step by step.
+
 ## Setup with XAMPP
 
 1. Copy the `bookloop` folder into `C:\xampp\htdocs\`.
