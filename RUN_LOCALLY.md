@@ -150,7 +150,7 @@ The seed's Active hold is created relative to import time and expires 48 hours l
 
 ## Rules if you change or commit anything
 
-- Don't rename classes, methods, tables or columns: they are graded against the team's UML diagrams. Anything that must differ goes in `CHANGES.md`.
+- Don't rename classes, methods, tables or columns: they are matched to the UML diagrams. Anything that must differ goes in `CHANGES.md`.
 - Commits are made **only** as `Marwan <marwanapk28@gmail.com>` (set it with `git config user.name "Marwan"` and `git config user.email "marwanapk28@gmail.com"` in the repo). **No `Co-Authored-By` lines and no AI attribution in commit messages**: the owner wants to be the only author and contributor of the repo.
 - Never commit `config/config.php`, `vendor/`, `storage/*.log` or uploaded photos (`.gitignore` already excludes them).
 - Only push to GitHub if the person asks.

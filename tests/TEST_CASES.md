@@ -15,7 +15,7 @@ Seed logins (all students use `Student123!`, admin uses `Admin123!`):
 
 Emails are written to `storage/mail.log` when SMTP is not configured. `cron.php` is run by hand with `php cron.php`.
 
-The last four columns are filled in by the team while recording the video.
+The last four columns are filled in while recording the video.
 
 | Test ID | Module | Requirement | Title | Preconditions | Steps | Test data | Expected result | Actual result | Status (Pass/Fail) | Tested by | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|

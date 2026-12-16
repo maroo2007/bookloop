@@ -24,5 +24,5 @@
   </table>
 
   <p class="note">Paid in cash at pickup. BookLoop does not handle payments.</p>
-  <div class="footer">BookLoop · Software Engineering 1 project · Generated <?= e(fmt_date(date('Y-m-d H:i:s'))) ?></div>
+  <div class="footer">BookLoop · Generated <?= e(fmt_date(date('Y-m-d H:i:s'))) ?></div>
 </body></html>

@@ -1,10 +1,10 @@
 # Changes against the spec and diagrams
 
-Class, method, table and column names follow `BookLoop_Full_Project_Spec.md` Section 4 and 5. The items below are additions or small differences the team should reflect in the diagrams.
+Class, method, table and column names follow `BookLoop_Full_Project_Spec.md` Section 4 and 5. The items below are additions or small differences to reflect in the diagrams.
 
 ## Architecture diagram (client tier)
 
-- **Front-end libraries added** at the team's request, for the look and motion of the design reference: GSAP 3.13 (with ScrollTrigger and SplitText), Lenis 1.1 (smooth scroll) and three.js 0.170 (3D books on the home page). They run only in the browser and are stored in `public/vendor/`. Update the client tier to: *HTML5 + Bootstrap 5 + JavaScript (GSAP, Lenis, three.js)*.
+- **Front-end libraries added** for the look and motion of the design reference: GSAP 3.13 (with ScrollTrigger and SplitText), Lenis 1.1 (smooth scroll) and three.js 0.170 (3D books on the home page). They run only in the browser and are stored in `public/vendor/`. Update the client tier to: *HTML5 + Bootstrap 5 + JavaScript (GSAP, Lenis, three.js)*.
 - The 3D runs in a **Web Worker** (`public/js/books3d-worker.js`) on an OffscreenCanvas, so three.js never blocks the page's main thread (smooth scrolling). `public/js/books3d.js` only draws the book jackets and sends scroll and pointer positions to the worker. Browsers without OffscreenCanvas WebGL simply show the page without 3D. The home page keeps its loading screen up until the 3D books are ready (7 seconds at most).
 - PHPMailer is version **7.4** (6.x is blocked by Composer security advisories).
 

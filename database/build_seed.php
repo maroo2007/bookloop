@@ -2,7 +2,7 @@
 /**
  * Builds database/seed.sql and the sample cover photos in public/uploads/seed/.
  * Run once from the project root:  php database/build_seed.php
- * The output is committed, so the team only imports seed.sql.
+ * The output is committed, so only seed.sql needs importing.
  *
  * All people, books and sales here are SAMPLE DATA for the demo.
  */

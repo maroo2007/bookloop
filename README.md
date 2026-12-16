@@ -4,7 +4,7 @@ Students at one university sell the textbooks they finished to the students taki
 Search by course code, hold a copy for 48 hours, meet at a campus pickup point and pay cash.
 Every copy keeps a **passport**: who sold it, when, and a note for the next owner.
 
-Software Engineering 1 project. Plain object-oriented PHP 8 with MVC, MySQL, Bootstrap 5.
+Plain object-oriented PHP 8 with MVC, MySQL, Bootstrap 5.
 
 ## Features
 
@@ -40,7 +40,7 @@ Front-end motion: GSAP (ScrollTrigger, SplitText), Lenis smooth scroll and three
 
 Patterns: Layered 3-tier, MVC, Front Controller (`public/index.php`), **Singleton** (`Database`), **Factory Method** (`UserFactory`), **Observer** (`NotificationService` with `UserNotifier` and `WishMatcher`).
 
-**Running it offline on another laptop (for the discussion):** see [RUN_LOCALLY.md](RUN_LOCALLY.md), written so an AI coding assistant (or a teammate) can follow it step by step.
+**Running it offline on another laptop (for the discussion):** see [RUN_LOCALLY.md](RUN_LOCALLY.md), written so an AI coding assistant can follow it step by step.
 
 ## Setup with XAMPP
 
@@ -133,7 +133,3 @@ cron.php
 ```
 
 Differences from the diagrams are listed in `CHANGES.md`; open questions in `QUESTIONS.md`.
-
-## Team
-
-[[ADD: team member names and the module each one owns]]

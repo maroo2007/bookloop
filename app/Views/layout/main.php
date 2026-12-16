@@ -219,7 +219,7 @@ $current = fn(string $prefix) => ($prefix === '/' ? $path === '/' : str_starts_w
       </nav>
     </div>
     <div class="footer-meta">
-      <span>BookLoop · Software Engineering 1 project</span>
+      <span>© <?= date('Y') ?> BookLoop</span>
       <span class="cash"><i class="bi bi-cash-coin me-1" aria-hidden="true"></i>Cash at pickup only. BookLoop never handles money.</span>
     </div>
   </div>
