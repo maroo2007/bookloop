@@ -292,6 +292,14 @@
     new IntersectionObserver(function (e) { ribbons.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(ribbons);
   }
 
+  // Phones: a second layer of blobs for each colour section (hidden on desktop, see app.css).
+  document.querySelectorAll('main > .slab, main > .latest, .site-footer .slab').forEach(function (el) {
+    var lobes = document.createElement('i');
+    lobes.className = 'slab-lobes';
+    lobes.setAttribute('aria-hidden', 'true');
+    el.appendChild(lobes);
+  });
+
   // Phones: the waves between sections only move while they are on (or near) the screen.
   if (window.IntersectionObserver && !reduced) {
     var waves = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-still', !e.isIntersecting); }); }, { rootMargin: '150px' });
