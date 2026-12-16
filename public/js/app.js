@@ -7,6 +7,7 @@
   var reduced = html.classList.contains('no-motion');
   var hasGsap = typeof window.gsap !== 'undefined';
   var EASE = 'expo.out';
+  html.classList.add('has-reveal'); // this script shows the headings from here on (see app.css)
 
   if (hasGsap) {
     gsap.registerPlugin(ScrollTrigger);
@@ -134,7 +135,7 @@
       parts.forEach(function (part, i) { if (nudges[i]) { part.style.position = 'relative'; part.style.left = nudges[i] + 'px'; } });
     }
     el.classList.add('is-split');
-    var gap = Math.min(40, 1400 / parts.length); // long book titles must not take forever
+    var gap = Math.min(16, 420 / parts.length); // quick, and long book titles take no longer
     var last = null;
     parts.forEach(function (part, i) {
       part.style.willChange = 'transform, opacity, filter';
@@ -142,23 +143,20 @@
         { opacity: 0, filter: 'blur(12px)', transform: 'translateY(40%) scale(1.1)', easing: REVEAL_EASE },
         { offset: 0.5, opacity: 0.7, filter: 'blur(4px)', easing: REVEAL_EASE },
         { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0) scale(1)' }
-      ], { duration: 1000, delay: (delay || 0) * 1000 + i * gap, fill: 'backwards' });
+      ], { duration: 550, delay: (delay || 0) * 1000 + i * gap, fill: 'backwards' });
     });
     if (last) last.finished.then(function () { if (split) split.revert(); else el.style.willChange = ''; }).catch(function () {});
   }
 
   function intro() {
     var headDelay = curtainOut();
-    var splits = Array.prototype.slice.call(document.querySelectorAll('[data-split]'));
-    splits.forEach(function (el) {
-      var rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) {
-        revealText(el, headDelay);
-      } else if (hasGsap && !reduced) {
-        ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { revealText(el, 0); } });
-      } else {
-        el.classList.add('is-split');
-      }
+    // Headings further down stay hidden until they scroll into view, then play once.
+    var onView = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { onView.unobserve(e.target); revealText(e.target, 0); } });
+    }, { rootMargin: '0px 0px -5% 0px' });
+    document.querySelectorAll('[data-split]').forEach(function (el) {
+      if (reduced || el.getBoundingClientRect().top < window.innerHeight) revealText(el, headDelay);
+      else onView.observe(el);
     });
 
     var items = hasGsap ? gsap.utils.toArray('[data-reveal]') : [];

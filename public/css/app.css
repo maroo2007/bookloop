@@ -747,6 +747,7 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
 /* Headings that pop in stay hidden until they are split, so they never flash and jump.
    The safety animation shows them anyway if the script never runs. */
 .js:not(.no-motion) [data-split]:not(.is-split) { visibility: hidden; animation: split-safety 0s linear 1.6s forwards; }
+.js.has-reveal [data-split]:not(.is-split) { animation: none; } /* script is running: stay hidden until scrolled to */
 @keyframes split-safety { to { visibility: visible; } }
 
 /* Desktop: the 3D canvas only covers the right part of the hero, where the books fly.
