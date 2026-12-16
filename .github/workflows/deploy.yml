@@ -71,7 +71,44 @@ jobs:
           # The uploader skips .gitkeep files; this one makes sure storage/ exists on the server.
           echo 'Require all denied' > site/storage/.htaccess
 
+      # The free host sometimes stops answering for a minute or two, so the upload gets three tries.
       - name: Upload the changed files
+        id: upload1
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # encrypted, so the password is never sent in the clear
+          local-dir: ./site/
+          server-dir: htdocs/
+          timeout: 120000
+
+      - name: Wait a minute before trying again
+        if: steps.upload1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload, second try
+        id: upload2
+        if: steps.upload1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # encrypted, so the password is never sent in the clear
+          local-dir: ./site/
+          server-dir: htdocs/
+          timeout: 120000
+
+      - name: Wait a minute before trying again
+        if: steps.upload1.outcome == 'failure' && steps.upload2.outcome == 'failure'
+        run: sleep 60
+
+      - name: Upload, last try
+        if: steps.upload1.outcome == 'failure' && steps.upload2.outcome == 'failure'
         uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
