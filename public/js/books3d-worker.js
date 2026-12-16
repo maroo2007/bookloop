@@ -63,7 +63,7 @@ function makeBook(renderer, b, shared, size = { w: 2.2, h: 3.0, d: 0.42 }) {
   return g;
 }
 
-/* Hero: books float and tumble away with the scroll ------------------------------ */
+/* Hero: books fly in when the page says 'go', float, tumble away with the scroll ------------------------------ */
 function heroScene(m) {
   const renderer = makeRenderer(m.canvas, m.w, m.h, m.dpr);
   const scene = new THREE.Scene();
@@ -78,7 +78,7 @@ function heroScene(m) {
     return { g, i, spin: (i % 2 ? 1 : -1) * (0.6 + i * 0.15), speed: 0.7 + (i % 3) * 0.25, phase: i * 1.7, target: new THREE.Vector3(), rot: new THREE.Euler(), vh: 1 };
   });
 
-  const s = { renderer, scene, camera, items, box: m.box, visible: true, mobile: m.mobile, spots: m.spots, start: 0, isLive: false };
+  const s = { renderer, scene, camera, items, box: m.box, visible: true, mobile: m.mobile, reduced: m.reduced, spots: m.spots, start: 0, go: false };
   s.layout = (w, h, dpr) => {
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
@@ -101,39 +101,42 @@ function heroScene(m) {
   s.layout(m.w, m.h, m.dpr);
   renderer.compile(scene, camera);
 
-  // The page already shows the same books in CSS, resting in the same places. Draw that exact
-  // pose first (this also uploads the textures); the page fades this canvas in over them and
-  // sends 'live', and only then do the float, scroll and pointer movements ease in.
-  let still = 0;
-  s.live = () => { s.start = 0; s.isLive = true; };
-  const relayout = s.layout;
-  s.layout = (w, h, dpr) => { relayout(w, h, dpr); still = 0; };
+  const easeOut = (x) => 1 - Math.pow(1 - x, 4);
+  let drewStatic = false;
+  let warm = 0;
   s.tick = (t) => {
-    if (!s.isLive && still > 2) return;
-    if (s.isLive && !s.start) s.start = t;
-    const elapsed = s.isLive ? t - s.start : 0;
-    const on = THREE.MathUtils.smoothstep(elapsed, 0, 1.4); // 0 = resting pose, 1 = full movement
-    const p = THREE.MathUtils.clamp((view.scrollY - s.box.top) / s.box.height, 0, 1);
-    if (p > 0.96 && on === 1) return; // books are off screen
+    // Warm-up: draw a few frames with the books still below the screen, so texture uploads
+    // and shader setup are done before the fly-in starts. The first visible frame is smooth.
+    // Then wait for 'go', which the page sends just before its loading screen lifts.
+    if (!s.start && !s.reduced && warm < 4) {
+      t = 0;
+      if (++warm === 4) self.postMessage({ type: 'warm', kind: 'hero' });
+    } else if (!s.start && !s.reduced && !s.go) return;
+    else if (!s.start) s.start = t;
+    const elapsed = s.start ? t - s.start : 0;
+    const p = s.reduced ? 0 : THREE.MathUtils.clamp((view.scrollY - s.box.top) / s.box.height, 0, 1);
+    if (!s.reduced && p > 0.96 && elapsed > 3) return; // books are off screen
+    if (s.reduced && drewStatic) return;
     items.forEach((it) => {
-      const bob = Math.sin(elapsed * it.speed + it.phase) * 0.16;
-      // Desktop: books rise and tumble away with the scroll. Phones: the text is above
-      // them, so they sink a little instead of rising through it.
-      const drift = p * it.vh * (s.mobile ? -0.18 : 0.55 + it.i * 0.12);
-      const tumble = p * Math.PI * 0.9 * it.spin * on;
+      const k = s.reduced ? 1 : easeOut(THREE.MathUtils.clamp((elapsed - 0.1 - it.i * 0.12) / 1.3, 0, 1));
+      const bob = s.reduced ? 0 : Math.sin(elapsed * it.speed + it.phase) * 0.16;
+      const fromY = it.target.y - it.vh * 1.1;
       it.g.position.set(
-        it.target.x + view.px * 0.25 * (it.i % 2 ? 1 : -1) * on,
-        it.target.y + (bob + drift) * on,
+        it.target.x + view.px * 0.25 * (it.i % 2 ? 1 : -1),
+        // Desktop: books rise and tumble away with the scroll. Phones: the text is above
+        // them, so they sink a little instead of rising through it.
+        THREE.MathUtils.lerp(fromY, it.target.y, k) + bob + p * it.vh * (s.mobile ? -0.18 : 0.55 + it.i * 0.12),
         it.target.z
       );
+      const tumble = (1 - k) * Math.PI * 1.4 * it.spin + p * Math.PI * 0.9 * it.spin;
       it.g.rotation.set(
-        it.rot.x + tumble * 0.6 + (view.py * 0.12 + Math.sin(elapsed * 0.5 + it.phase) * 0.05) * on,
-        it.rot.y + tumble + view.px * 0.2 * on,
+        it.rot.x + tumble * 0.6 + view.py * 0.12 + (s.reduced ? 0 : Math.sin(elapsed * 0.5 + it.phase) * 0.05),
+        it.rot.y + tumble + view.px * 0.2,
         it.rot.z + tumble * 0.3
       );
     });
     renderer.render(scene, camera);
-    if (!s.isLive && ++still === 2) self.postMessage({ type: 'drawn', kind: 'hero' });
+    drewStatic = true;
   };
   return s;
 }
@@ -186,16 +189,17 @@ function passportScene(m) {
   renderer.compile(scene, camera);
 
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const OPEN_SECONDS = 2.6; // the cover never opens faster than this, however fast you scroll
+  const OPEN_SECONDS = 1.3; // the cover never opens faster than this, however fast you scroll
   let last = 0;
   s.tick = (t) => {
-    // The page says between which scroll positions the book opens (box.from to box.to).
-    const raw = s.reduced ? 1 : THREE.MathUtils.clamp((view.scrollY - s.box.from) / (s.box.to - s.box.from), 0, 1);
+    // Opens as the middle of the book goes from 80% to 45% of the way down the screen,
+    // so the whole movement happens in view.
+    const middle = s.box.middle - view.scrollY;
+    const raw = s.reduced ? 1 : THREE.MathUtils.clamp((view.vh * 0.8 - middle) / (view.vh * 0.35), 0, 1);
     const dt = THREE.MathUtils.clamp(t - last, 0, 0.05);
     last = t;
-    const step = (raw - shown) * (1 - Math.exp(-7 * dt));
     const most = dt / OPEN_SECONDS;
-    shown = s.reduced ? 1 : shown + THREE.MathUtils.clamp(step, -most, most);
+    shown = s.reduced ? 1 : shown + THREE.MathUtils.clamp((raw - shown) * (1 - Math.exp(-7 * dt)), -most, most);
     const k = ease(shown);
     const bob = s.reduced ? 0 : Math.sin(t * 0.8) * 0.08;
     const key = k.toFixed(4) + bob.toFixed(3);
@@ -241,7 +245,7 @@ self.onmessage = (e) => {
       case 'pointer':
         view.tpx = m.x; view.tpy = m.y;
         break;
-      case 'live': { const s = scenes.get(m.kind); if (s) { s.live(); wake(); } break; }
+      case 'go': { const s = scenes.get(m.kind); if (s) { s.go = true; wake(); } break; }
       case 'box': { const s = scenes.get(m.kind); if (s) s.box = m.box; break; }
       case 'resize': { const s = scenes.get(m.kind); if (s) s.layout(m.w, m.h, m.dpr); break; }
       case 'visible': { const s = scenes.get(m.kind); if (s) { s.visible = m.visible; if (m.visible) wake(); } break; }

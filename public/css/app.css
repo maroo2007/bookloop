@@ -628,6 +628,9 @@ textarea.form-control { min-height: 110px; }
 .curtain-mark { position: absolute; left: 50%; top: 50%; will-change: transform, opacity; width: clamp(96px, 12vw, 150px); transform: translate(-50%, -50%) scale(.6); opacity: 0; color: var(--lime); }
 .curtain-mark svg { width: 100%; height: auto; display: block; }
 html.is-arriving .curtain { visibility: visible; animation: curtain-safety 0s linear 2.5s forwards; }
+html.is-loading-3d .curtain { animation-delay: 9s; } /* the 3D books get longer to load */
+html.is-loading-3d .curtain-mark svg { animation: mark-breathe 1.1s ease-in-out infinite alternate; }
+@keyframes mark-breathe { from { transform: scale(.92) rotate(-5deg); } to { transform: scale(1.06) rotate(5deg); } }
 html.no-motion.is-arriving .curtain { display: none; }
 @keyframes curtain-safety { to { visibility: hidden; } } /* never trap the page if a script fails */
 html.is-arriving .curtain-fill { transform: none; }
@@ -733,64 +736,4 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
 @media (max-width: 575.98px) {
   .step-1 { transform: rotate(-2deg); } .step-2 { transform: rotate(1.5deg); }
   .step-3 { transform: rotate(-1.5deg); } .step-4 { transform: rotate(2deg); }
-}
-
-/* Hero books, instant version ---------------------------------------------
-   Real CSS 3D boxes sent with the page, so they fly in with the first paint instead of
-   waiting for three.js. Same camera (34 degrees, 16 units away: 9.783 units tall), same places
-   and same jackets as books3d-worker.js, which fades in on top of them and takes over. */
-.hero-canvas { container-type: size; }
-.hero-canvas canvas { position: absolute; inset: 0; opacity: 0; transition: opacity 260ms linear; }
-.hero-canvas.is-live canvas { opacity: 1; }
-.book3d-set { position: absolute; inset: 0; perspective: 163.54cqh; transform-style: preserve-3d; }
-.book3d {
-  --u: 10.2218cqh; --rx: var(--tx); --ry: var(--ty); --depth: var(--z);
-  position: absolute; width: 0; height: 0; transform-style: preserve-3d;
-  left: calc(50% + var(--x) * 100%); top: calc(50% - var(--y) * 100%);
-  font-size: 9.0912cqh; /* 1em = one book unit: books are 2.2 x 3 x 0.42 */
-  transform: translate3d(0, 0, calc(var(--depth) * var(--u))) rotateX(calc(var(--rx) * -1deg)) rotateY(calc(var(--ry) * 1deg)) rotateZ(calc(var(--rx) * -.6deg));
-  animation: book-fly-in 1.15s cubic-bezier(.165, .84, .44, 1) calc(var(--i) * 80ms) backwards;
-}
-@keyframes book-fly-in {
-  from { transform: translate3d(0, 110cqh, calc(var(--depth) * var(--u))) rotateX(calc(var(--rx) * -1deg - var(--spin) * 151.2deg)) rotateY(calc(var(--ry) * 1deg + var(--spin) * 252deg)) rotateZ(calc(var(--rx) * -.6deg - var(--spin) * 75.6deg)); }
-}
-html.is-arriving:not(.is-lifting) .book3d { animation-play-state: paused; } /* wait for the curtain */
-.book3d > * { position: absolute; display: block; backface-visibility: hidden; background: var(--lit); }
-.book3d .f-front { left: -1.1em; top: -1.5em; width: 2.2em; height: 3em; transform: translateZ(.21em); }
-.book3d .f-back { left: -1.1em; top: -1.5em; width: 2.2em; height: 3em; transform: rotateY(180deg) translateZ(.21em); filter: brightness(.8); }
-.book3d .f-spine { left: -.21em; top: -1.5em; width: .42em; height: 3em; transform: rotateY(-90deg) translateZ(1.1em); background: var(--jacket); filter: brightness(.85); overflow: hidden; }
-.book3d .f-spine::before, .book3d .f-spine::after { content: ""; position: absolute; left: 0; right: 0; top: 7.3%; height: 1.2%; background: var(--ink); }
-.book3d .f-spine::after { top: 91.5%; }
-.book3d .f-spine b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(90deg); font: 800 .15em/1 var(--font-display); color: #fff; white-space: nowrap; }
-.book3d .f-top { background: #dddde6; }
-.book3d .f-edge { background: #b4bec5; }
-.book3d .f-bottom { background: #9a88ba; }
-.book3d .f-edge { left: -.21em; top: -1.5em; width: .42em; height: 3em; transform: rotateY(90deg) translateZ(1.1em); }
-.book3d .f-top, .book3d .f-bottom { left: -1.1em; top: -.21em; width: 2.2em; height: .42em; }
-.book3d .f-top { transform: rotateX(90deg) translateZ(1.5em); }
-.book3d .f-bottom { transform: rotateX(-90deg) translateZ(1.5em); }
-.book3d .j-wave { fill: rgba(255, 255, 255, .28); }
-.book3d .j-title, .book3d .j-code { font-family: var(--font-display); font-weight: 800; }
-.book3d .j-author { font: 700 30px var(--font-body); }
-.book3d .j-code { fill: #fff; text-anchor: middle; }
-.book3d .j-note { font: 44px var(--font-hand); fill: var(--navy); }
-.book3d rect { fill: none; stroke: var(--ink); stroke-width: 10; }
-/* --lit is the cover as the 3D scene's lights show it, so the handover can't be seen. */
-.book3d-sky { --jacket: var(--sky); --lit: #80cddd; }
-.book3d-lilac { --jacket: var(--lilac); --lit: #c9bae2; }
-.book3d-pink { --jacket: var(--pink); --lit: #e6aad6; }
-.book3d-lime { --jacket: var(--lime); --lit: #cfdb6c; }
-.book3d-coral { --jacket: var(--coral); --lit: #ee6a56; }
-.book3d-sun { --jacket: var(--sun); --lit: #e4c15a; }
-@media (max-width: 991.98px) {
-  .book3d { --rx: var(--mtx); --ry: var(--mty); --depth: var(--mz); font-size: 50px;
-    left: calc(50% + var(--mx) * 100%); top: calc(100% - var(--my) * 1px); }
-}
-@media (max-width: 767.98px) { .book3d:nth-child(n+4) { display: none; } }
-
-/* Passport: on desktop the section stays on screen for a while, so there is time to watch the
-   book open. (overflow: clip, because a hidden overflow would switch sticky off.) */
-@media (min-width: 992px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) {
-  .passport-pin { overflow: clip; min-height: calc(min(92vh, 900px) + 55vh + 2 * clamp(28px, 5vw, 72px)); }
-  .passport-pin .passport-show { position: sticky; top: calc((100vh - min(92vh, 900px)) / 2); }
 }

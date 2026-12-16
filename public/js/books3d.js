@@ -1,7 +1,7 @@
 /* BookLoop 3D, page side. Draws the book jackets from real listings, hands them to
    books3d-worker.js (which runs three.js on its own thread) and tells it where the page is.
    The main thread never runs WebGL, so smooth scrolling is never blocked by the 3D.
-   1) Hero: takes over from the CSS books already on the page; they float and tumble as you scroll.
+   1) Hero: books fly in, float, and tumble away as you scroll.
    2) Passport: one big book opens its cover with the scroll and shows its sale history. */
 const reduced = document.documentElement.classList.contains('no-motion');
 const PALETTE = {
@@ -181,7 +181,6 @@ function drawPassportPage(book, stamps) {
 
 /* Driver ----------------------------------------------------------------------------- */
 const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r()));
-const idle = () => new Promise((r) => (window.requestIdleCallback ? requestIdleCallback(() => r(), { timeout: 800 }) : setTimeout(r, 60)));
 // Flipped here because WebGL ignores flipY for ImageBitmaps; handing them over costs nothing.
 const bitmap = (canvas) => createImageBitmap(canvas, { imageOrientation: 'flipY' });
 
@@ -197,23 +196,11 @@ function measure(el) {
   return { top: r.top + window.scrollY, height: Math.max(1, r.height) };
 }
 
-// The passport book opens between two scroll positions, when the book itself is in view.
-function measurePassport(section) {
-  const box = measure(section);
-  const vh = window.innerHeight;
-  const inner = section.querySelector('.passport-show');
-  const cs = getComputedStyle(inner);
-  if (cs.position === 'sticky') { // desktop: while the section is held on screen
-    const pad = parseFloat(getComputedStyle(section).paddingTop);
-    const held = box.top + pad - parseFloat(cs.top);
-    const pin = box.height - 2 * pad - inner.offsetHeight;
-    return { ...box, from: held - vh * 0.12, to: held + pin * 0.8 };
-  }
-  const stage = measure(section.querySelector('[data-passport-3d]'));
-  const middle = stage.top + stage.height / 2;
-  return { ...box, from: middle - vh * 0.8, to: middle - vh * 0.45 };
+// A section's box, plus the middle of the 3D stage inside it (the passport opens by that).
+function boxOf(section, host) {
+  const stage = measure(host);
+  return { ...measure(section), middle: stage.top + stage.height / 2 };
 }
-const boxOf = (kind, section) => (kind === 'passport' ? measurePassport(section) : measure(section));
 
 let worker = null;
 const hosts = {}; // kind -> { host, section, box, visible, w, h }
@@ -234,7 +221,7 @@ function sendView() {
 
 function remeasure() {
   Object.entries(hosts).forEach(([kind, h]) => {
-    h.box = boxOf(kind, h.section);
+    h.box = boxOf(h.section, h.host);
     post({ type: 'box', kind, box: h.box });
     const w = h.host.clientWidth, hh = h.host.clientHeight;
     if (w && hh && (w !== h.w || hh !== h.h)) { h.w = w; h.h = hh; post({ type: 'resize', kind, w, h: hh, dpr: pixelRatio(w, hh) }); }
@@ -246,7 +233,7 @@ function attach(kind, host, section) {
   const canvas = document.createElement('canvas');
   host.appendChild(canvas);
   const w = host.clientWidth, h = host.clientHeight;
-  const box = boxOf(kind, section);
+  const box = boxOf(section, host);
   const visible = onScreen(box, window.scrollY, window.innerHeight);
   hosts[kind] = { host, section, box, visible, w, h };
   return { offscreen: canvas.transferControlToOffscreen(), w, h, dpr: pixelRatio(w, h), box, visible };
@@ -255,7 +242,12 @@ function attach(kind, host, section) {
 async function startHero(host, workerReady) {
   let books = [];
   try { books = JSON.parse(host.dataset.books || '[]'); } catch (e) {}
-  if (!books.length) return;
+  const fallback = [
+    { title: 'Your next course book', author: 'Listed by a student', code: 'CS201', tint: 'sky' },
+    { title: 'Last term, still good', author: 'BookLoop', code: 'MATH101', tint: 'lilac' },
+    { title: 'Free to a good home', author: 'BookLoop', code: 'PHY102', tint: 'coral' },
+  ];
+  while (books.length < 3) books.push(fallback[books.length]);
   const mobile = window.matchMedia('(max-width: 991.98px)').matches;
   books = books.slice(0, window.matchMedia('(max-width: 767.98px)').matches ? 3 : 5);
 
@@ -269,25 +261,18 @@ async function startHero(host, workerReady) {
   const side = await bitmap(drawPages(false));
   const top = await bitmap(drawPages(true));
 
-  const spots = JSON.parse(host.dataset.spots)[mobile ? 'mobile' : 'desktop'];
+  // Desktop: the canvas covers the right part of the hero, where the books are.
+  // Spots are [x, y] as fractions of the canvas (-0.5..0.5), then tilt x, tilt y, depth.
+  const spots = mobile
+    ? [[-0.24, 150, -12, 24, 0], [0.24, 165, 10, -26, 0.8], [0.0, 125, -18, 10, -1.2], [0.36, 120, 14, -10, -2], [-0.36, 130, -8, 30, -3]]
+    : [[0.157, 0.18, -12, 22, 0.6], [0.357, -0.12, 8, -28, 1], [0.0, -0.36, -20, 40, -1], [0.429, 0.4, 14, -10, -2], [-0.129, 0.42, -8, 30, -3]];
 
   await workerReady;
   const a = attach('hero', host, host.closest('.hero') || host);
   const transfer = [a.offscreen, side, top];
   drawn.forEach((d) => transfer.push(d.cover, d.spine));
   post({ type: 'init', kind: 'hero', canvas: a.offscreen, w: a.w, h: a.h, dpr: a.dpr, box: a.box, visible: a.visible,
-         books: drawn, side, top, spots, mobile }, transfer);
-}
-
-// The worker has drawn the books exactly where the CSS ones rest: once those have landed,
-// fade the canvas in over them, remove them, and let the 3D ones start moving.
-async function takeOver(host) {
-  const set = host.querySelector('.book3d-set');
-  if (set) await Promise.all(set.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})));
-  host.classList.add('is-live');
-  await new Promise((r) => setTimeout(r, 300));
-  if (set) set.remove();
-  if (!reduced) post({ type: 'live', kind: 'hero' });
+         books: drawn, side, top, spots, mobile, reduced }, transfer);
 }
 
 async function startPassport(host, workerReady) {
@@ -306,19 +291,24 @@ async function startPassport(host, workerReady) {
 }
 
 (async function boot() {
-  if (!supported()) return; // the passport keeps its plain list; the hero stays as it is
+  const liftCurtain = window.bookloop3dReady || (() => {});
+  if (!supported()) { liftCurtain(); return; } // the passport keeps its plain list; the hero stays as it is
 
   // Start the worker straight away, so three.js downloads and compiles on its own thread
-  // while the page is still loading and its CSS books are flying in.
+  // while the page is still loading behind the loading screen.
   // Usually already created in <head> by the layout; otherwise create it now.
   worker = window.bookloopWorker || new Worker(new URL('./books3d-worker.js', import.meta.url), { type: 'module' });
   let workerUp;
   const workerReady = new Promise((r) => (workerUp = r));
   if (worker.bookloopHello) workerUp();
+  // Resolved once a scene is drawn and ready to move (or has failed: never wait for it).
+  const done = {};
+  const built = { hero: new Promise((r) => (done.hero = r)), passport: new Promise((r) => (done.passport = r)) };
   worker.onmessage = (e) => {
     const m = e.data;
+    // Opened scrolled down: the hero isn't being drawn, so it has no warm-up to wait for.
+    if (m.type === 'warm' || m.type === 'error' || (m.type === 'ready' && (m.kind === 'passport' || !hosts.hero.visible))) done[m.kind]?.();
     if (m.type === 'hello') workerUp();
-    if (m.type === 'drawn' && !hosts.hero.taken) { hosts.hero.taken = true; takeOver(hosts.hero.host); }
     if (m.type === 'ready' && m.kind === 'passport' && hosts.passport) hosts.passport.host.classList.add('has-3d');
     if (m.type === 'error') console.warn('BookLoop 3D (' + m.kind + ') off:', m.message);
   };
@@ -336,10 +326,19 @@ async function startPassport(host, workerReady) {
 
   // Jackets are drawn while three.js is still downloading; they are sent once the worker is up.
   const heroHost = document.querySelector('[data-hero-3d]');
-  if (heroHost) await startHero(heroHost, workerReady).catch((e) => console.warn('BookLoop hero 3D off:', e));
+  if (heroHost) await startHero(heroHost, workerReady).catch((e) => { console.warn('BookLoop hero 3D off:', e); done.hero(); });
+  else done.hero();
 
-  // The passport is further down the page: built when the page is quiet.
+  // The passport is further down the page, but it is built behind the loading screen too, so
+  // nothing heavy is left to do while the books are moving.
   const passportHost = document.querySelector('[data-passport-3d]');
-  if (passportHost) { await idle(); await startPassport(passportHost, workerReady).catch((e) => console.warn('BookLoop passport 3D off:', e)); }
+  if (passportHost) await startPassport(passportHost, workerReady).catch((e) => { console.warn('BookLoop passport 3D off:', e); done.passport(); });
+  else done.passport();
   sendView();
+
+  // Everything is loaded: the books start flying in, and the loading screen lifts a moment
+  // later, so they are already there when the page shows.
+  await Promise.all([built.hero, built.passport]);
+  post({ type: 'go', kind: 'hero' });
+  setTimeout(liftCurtain, 350);
 })();

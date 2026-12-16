@@ -34,6 +34,13 @@ $current = fn(string $prefix) => ($prefix === '/' ? $path === '/' : str_starts_w
       var w = new Worker(<?= json_encode(url('js/books3d-worker.js') . '?v=' . filemtime(dirname(__DIR__, 3) . '/public/js/books3d-worker.js')) ?>, { type: 'module' });
       w.addEventListener('message', function (e) { if (e.data && e.data.type === 'hello') w.bookloopHello = true; });
       window.bookloopWorker = w;
+      // The loading screen stays until books3d.js says the 3D books are ready. It also lifts if
+      // the worker fails, and after 7 seconds whatever happens.
+      window.bookloop3d = new Promise(function (done) {
+        window.bookloop3dReady = done;
+        w.addEventListener('error', done);
+        setTimeout(done, 7000);
+      });
     } catch (e) {}
   })();
 </script>
@@ -47,7 +54,9 @@ $current = fn(string $prefix) => ($prefix === '/' ? $path === '/' : str_starts_w
     var d = document.documentElement;
     d.classList.remove('no-js'); d.classList.add('js');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('no-motion');
-    // Curtain on arrival: after a page-to-page wipe, and once as an intro on the first visit.
+    // Curtain on arrival: after a page-to-page wipe, once as an intro on the first visit, and
+    // always on the home page, where it is the loading screen of the 3D books.
+    if (window.bookloop3d) d.classList.add('is-arriving', 'is-loading-3d');
     try {
       if (sessionStorage.getItem('bl-curtain') === '1' || !sessionStorage.getItem('bl-seen')) d.classList.add('is-arriving');
       sessionStorage.setItem('bl-seen', '1');
