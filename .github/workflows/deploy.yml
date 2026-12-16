@@ -1,0 +1,83 @@
+# Every push to main goes live on InfinityFree: check the code, install Composer's libraries,
+# then upload only the files that changed over FTP.
+#
+# Needs 3 repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD   (InfinityFree > FTP Details)
+#
+# Never touched on the server: config/config.php (the database password), the photos students
+# upload, storage/*.log and the database. Database changes are still imported in phpMyAdmin.
+name: Deploy to InfinityFree
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'docs/**'
+      - 'tests/**'
+      - '**/*.md'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits for the running one to finish.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name is missing. Add it in Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_mysql, mbstring, gd, fileinfo, zip
+          tools: composer:v2
+
+      - name: Stop here if any file has a syntax error
+        run: |
+          find app public database deploy config cron.php -name '*.php' -print0 | xargs -0 -n1 php -l > /dev/null
+          node --check public/js/app.js
+          for f in books3d books3d-worker; do
+            cp "public/js/$f.js" "/tmp/$f.mjs" && node --check "/tmp/$f.mjs"
+          done
+
+      - name: Install Composer libraries
+        run: composer install --no-dev --no-interaction --no-progress
+
+      # Only what the site needs to run. config/ is left out on purpose.
+      - name: Collect the files to upload
+        run: |
+          mkdir site
+          cp -r app public vendor storage cron.php .htaccess site/
+          test ! -e site/config
+          # The uploader skips .gitkeep files; this one makes sure storage/ exists on the server.
+          echo 'Require all denied' > site/storage/.htaccess
+
+      - name: Upload the changed files
+        uses: SamKirkland/FTP-Deploy-Action@110f9186c050f71550953127052e77650219c287 # v4.4.0
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps # encrypted, so the password is never sent in the clear
+          local-dir: ./site/
+          server-dir: htdocs/
+          timeout: 120000

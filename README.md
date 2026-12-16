@@ -85,6 +85,12 @@ InfinityFree runs PHP 8 and MySQL for free. It has no cron jobs and no Composer,
 
 The root `.htaccess` sends every URL to `public/`, so `app/`, `config/`, Composer's `vendor/`, `database/` and the rest can never be opened from a browser.
 
+### Automatic updates after the first deploy
+
+`.github/workflows/deploy.yml` puts every push to `main` online: it checks the code for syntax errors, runs `composer install`, and uploads only the changed files over FTP. `config/config.php`, uploaded photos, `storage/*.log` and the database are never touched. Changes to the tables still have to be applied in phpMyAdmin.
+
+Set it up once, in the GitHub repo under *Settings > Secrets and variables > Actions > New repository secret*, with the values from InfinityFree's *FTP Details*: `FTP_SERVER`, `FTP_USERNAME` and `FTP_PASSWORD`. If the hosting password changes, update `FTP_PASSWORD` here and `DB_PASS` in `config/config.php` on the server.
+
 ## Seed logins
 
 All of this is sample data for the demo: the people, books, photos and sales are made up.
