@@ -180,22 +180,24 @@ function passportScene(m) {
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
     camera.updateProjectionMatrix();
-    // The open book is about twice as wide as the closed one: on a narrow stage (phones)
-    // shrink it so the whole spread stays on screen.
-    s.fit = THREE.MathUtils.clamp(camera.aspect / 1.25, 0.72, 1);
+    // As big as the stage allows with the whole open spread still inside it.
+    s.fit = THREE.MathUtils.clamp(camera.aspect * 0.91, 0.72, 1.1);
     lastKey = '';
   };
   s.layout(m.w, m.h, m.dpr);
   renderer.compile(scene, camera);
 
   const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-  const OPEN_SECONDS = 1.3; // the cover never opens faster than this, however fast you scroll
+  // The cover never opens faster than this, however fast you scroll. Phones are flicked through
+  // faster and show less at once, so there it opens sooner and a little quicker.
+  const OPEN_SECONDS = m.mobile ? 0.95 : 1.3;
+  const [opensAt, openAt] = m.mobile ? [0.95, 0.68] : [0.8, 0.45];
   let last = 0;
   s.tick = (t) => {
-    // Opens as the middle of the book goes from 80% to 45% of the way down the screen,
-    // so the whole movement happens in view.
+    // Opens as the middle of the book goes up the screen from opensAt to openAt (parts of the
+    // screen's height from its top), so the whole movement happens in view.
     const middle = s.box.middle - view.scrollY;
-    const raw = s.reduced ? 1 : THREE.MathUtils.clamp((view.vh * 0.8 - middle) / (view.vh * 0.35), 0, 1);
+    const raw = s.reduced ? 1 : THREE.MathUtils.clamp((view.vh * opensAt - middle) / (view.vh * (opensAt - openAt)), 0, 1);
     const dt = THREE.MathUtils.clamp(t - last, 0, 0.05);
     last = t;
     const most = dt / OPEN_SECONDS;
@@ -207,7 +209,7 @@ function passportScene(m) {
     lastKey = key;
     hinge.rotation.y = -k * Math.PI * 0.94;
     root.rotation.set(THREE.MathUtils.lerp(-0.55, -0.12, k), THREE.MathUtils.lerp(0.75, 0.32, k), THREE.MathUtils.lerp(0.18, 0.02, k));
-    root.position.set(THREE.MathUtils.lerp(-0.4, 1.1, k) * s.fit, bob, 0);
+    root.position.set(THREE.MathUtils.lerp(-0.2, 1.42, k) * s.fit, bob, 0);
     root.scale.setScalar(THREE.MathUtils.lerp(0.85, 1.05, k) * s.fit);
     renderer.render(scene, camera);
   };

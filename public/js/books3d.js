@@ -268,7 +268,10 @@ async function startHero(host, workerReady) {
     : [[0.157, 0.18, -12, 22, 0.6], [0.357, -0.12, 8, -28, 1], [0.0, -0.36, -20, 40, -1], [0.429, 0.4, 14, -10, -2], [-0.129, 0.42, -8, 30, -3]];
 
   await workerReady;
-  const a = attach('hero', host, host.closest('.hero') || host);
+  const hero = host.closest('.hero') || host;
+  // Phones: the next section's wave covers the end of the hero, so the books sit that much higher.
+  if (mobile) { const wave = parseFloat(getComputedStyle(hero).paddingBottom) - 300; spots.forEach((s) => { s[1] += wave; }); }
+  const a = attach('hero', host, hero);
   const transfer = [a.offscreen, side, top];
   drawn.forEach((d) => transfer.push(d.cover, d.spine));
   post({ type: 'init', kind: 'hero', canvas: a.offscreen, w: a.w, h: a.h, dpr: a.dpr, box: a.box, visible: a.visible,
@@ -287,7 +290,8 @@ async function startPassport(host, workerReady) {
   await workerReady;
   const a = attach('passport', host, host.closest('section') || host);
   post({ type: 'init', kind: 'passport', canvas: a.offscreen, w: a.w, h: a.h, dpr: a.dpr, box: a.box, visible: a.visible,
-         page, cover, spine, side, top, reduced }, [a.offscreen, page, cover, spine, side, top]);
+         page, cover, spine, side, top, reduced,
+         mobile: window.matchMedia('(max-width: 991.98px)').matches }, [a.offscreen, page, cover, spine, side, top]);
 }
 
 (async function boot() {

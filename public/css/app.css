@@ -737,3 +737,62 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
   .step-1 { transform: rotate(-2deg); } .step-2 { transform: rotate(1.5deg); }
   .step-3 { transform: rotate(-1.5deg); } .step-4 { transform: rotate(2deg); }
 }
+
+/* Phones and tablets: one continuous page ------------------------------------
+   On a narrow screen, rounded boxes with white gaps read as a pile of separate pieces. Here the
+   colours run from edge to edge and each section pours into the one before it along a wave, like
+   the blobs inside them. Only the coloured ::before is cut to the wave, never the content. */
+@media (max-width: 991.98px) {
+  :root {
+    --wave: clamp(46px, 12vw, 84px);
+    --side: clamp(24px, 5vw, 64px);
+    --wave-a: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 30C44 4 92 2 138 22S226 62 274 46S352 6 400 22V60H0Z'/%3E%3C/svg%3E");
+    --wave-b: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 18C36 34 70 54 116 46S190 6 244 8S334 52 400 34V60H0Z'/%3E%3C/svg%3E");
+    --wave-end: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0H400V22C352 4 322 10 274 34S184 60 136 40S44 14 0 34Z'/%3E%3C/svg%3E");
+  }
+  main > .slab, .site-footer .slab { padding-inline: var(--side); }
+  main > .latest { --edge: var(--side); }
+  main > .slab { margin: 0; padding-bottom: calc(clamp(28px, 5vw, 72px) + var(--wave)); }
+  main > .slab::before, .site-footer .slab::before { border-radius: 0; }
+
+  /* The first colour starts at the very top, behind the floating buttons. */
+  main > .slab:first-child { margin-top: -84px; padding-top: calc(84px + clamp(24px, 5vw, 60px)); }
+  .topbar::before { content: none; }
+
+  /* The next section climbs over the end of the one above it. */
+  main > .latest { position: relative; isolation: isolate; padding-block: calc(var(--wave) + 1.4rem) calc(var(--wave) + 1.8rem) !important; }
+  main > .latest::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--lime-pale); }
+  main > .slab + .slab, main > .slab + .latest, main > .latest + .slab { margin-top: calc(-1 * var(--wave)); }
+  main > .slab + .slab, main > .latest + .slab, main > .ribbons + .slab, .site-footer .slab { padding-top: calc(clamp(28px, 5vw, 72px) + var(--wave)); }
+  main > .slab + .slab::before, main > .slab + .latest::before, main > .latest + .slab::before,
+  main > .ribbons + .slab::before, .site-footer .slab::before {
+    --edge-shape: var(--wave-a);
+    -webkit-mask: var(--edge-shape) top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 4px) no-repeat;
+    mask: var(--edge-shape) top / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--wave) + 4px) no-repeat;
+  }
+  main > :nth-child(odd)::before { --edge-shape: var(--wave-b) !important; }
+
+  /* Inner pages: the coloured header ends in a wave above the white content. */
+  main > .slab:has(+ .container-loop)::before {
+    -webkit-mask: var(--wave-end) bottom / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave) + 4px) no-repeat;
+    mask: var(--wave-end) bottom / 100% var(--wave) no-repeat, linear-gradient(#000 0 0) top / 100% calc(100% - var(--wave) + 4px) no-repeat;
+  }
+  .site-footer { margin: 0; }
+  main:has(> .slab:last-child) + .site-footer { margin-top: calc(-1 * var(--wave)); position: relative; }
+
+  /* The ribbons are tape across the join between two colours. */
+  main > .ribbons { --tape: clamp(140px, 18vw, 220px); z-index: 3; margin-block: calc((var(--tape) + var(--wave)) / -2); }
+  main > .slab:has(+ .ribbons) { padding-bottom: calc(var(--tape-room, 70px) + var(--wave)); }
+  main:has(> .ribbons:last-child) + .site-footer .slab { padding-top: calc(76px + var(--wave)); }
+  main > .ribbons + .slab { padding-top: calc(76px + var(--wave)); }
+
+  main > .hero { padding-bottom: calc(300px + var(--wave)); }
+  .hero-canvas canvas { border-radius: 0; }
+}
+@media (max-width: 575.98px) {
+  /* The four steps hang on one dashed line. */
+  .steps { position: relative; isolation: isolate; }
+  .steps::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 40px; bottom: 40px; border-left: 4px dashed var(--ink); }
+  /* The passport book gets the full width of the screen. */
+  .passport-stage { margin-inline: calc(-1 * var(--side)); width: auto; max-width: none; }
+}
