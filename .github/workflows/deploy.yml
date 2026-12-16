@@ -71,7 +71,7 @@ jobs:
           # The uploader skips .gitkeep files; this one makes sure storage/ exists on the server.
           echo 'Require all denied' > site/storage/.htaccess
 
-      # The free host sometimes stops answering for a minute or two, so the upload gets three tries.
+      # The free host sometimes stops answering or drops the connection for a few minutes, so the upload gets three tries.
       - name: Upload the changed files
         id: upload1
         continue-on-error: true
@@ -85,9 +85,9 @@ jobs:
           server-dir: htdocs/
           timeout: 120000
 
-      - name: Wait a minute before trying again
+      - name: Give the host two minutes
         if: steps.upload1.outcome == 'failure'
-        run: sleep 60
+        run: sleep 120
 
       - name: Upload, second try
         id: upload2
@@ -103,9 +103,9 @@ jobs:
           server-dir: htdocs/
           timeout: 120000
 
-      - name: Wait a minute before trying again
+      - name: Give the host five minutes
         if: steps.upload1.outcome == 'failure' && steps.upload2.outcome == 'failure'
-        run: sleep 60
+        run: sleep 300
 
       - name: Upload, last try
         if: steps.upload1.outcome == 'failure' && steps.upload2.outcome == 'failure'
