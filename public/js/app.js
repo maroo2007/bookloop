@@ -94,26 +94,57 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
-  /* Headline pops ---------------------------------------------------------- */
-  // Words pop in: blurred, small and tilted, then sharp with a little overshoot.
+  /* Headline reveal -------------------------------------------------------- */
+  // Cinematic reveal: one letter after the other comes out of a blur, rises and settles.
   // Web Animations on transform/opacity/filter run on the compositor, so they stay smooth
   // even while the page is still busy loading.
-  function popWords(el, delay) {
+  var REVEAL_EASE = 'cubic-bezier(0.16, 1, 0.3, 1)';
+  var JOINED = /[\u0590-\u08FF\uFB1D-\uFEFC]/; // Arabic letters join up and run right to left, so those titles appear in one piece
+
+  // Where every letter sits on the page, spaces left out.
+  function letterSpots(el) {
+    var spots = [], range = document.createRange(), node;
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    while ((node = walker.nextNode())) {
+      for (var i = 0; i < node.length; i++) {
+        if (!node.data[i].trim()) continue;
+        range.setStart(node, i); range.setEnd(node, i + 1);
+        var box = range.getBoundingClientRect();
+        spots.push({ x: box.left, y: box.top });
+      }
+    }
+    return spots;
+  }
+
+  function revealText(el, delay) {
     if (reduced || !window.SplitText || !el.animate) { el.classList.add('is-split'); return; }
-    var split = new SplitText(el, { type: 'words', wordsClass: 'word' });
+    var whole = JOINED.test(el.textContent);
+    var before = whole ? null : letterSpots(el);
+    var split = whole ? null : new SplitText(el, { type: 'words,chars', wordsClass: 'word', charsClass: 'char' });
+    var parts = whole ? [el] : split.chars;
+    if (before) {
+      // Cut apart, letters lose their kerning ("Te" drifts). Nudge each one back to its own place,
+      // so nothing jumps when the heading turns into plain text again.
+      var after = letterSpots(el), at = 0;
+      var nudges = parts.map(function (part) {
+        var a = before[at], b = after[at];
+        at += part.textContent.length;
+        return a && b && Math.abs(a.y - b.y) < 2 ? a.x - b.x : 0;
+      });
+      parts.forEach(function (part, i) { if (nudges[i]) { part.style.position = 'relative'; part.style.left = nudges[i] + 'px'; } });
+    }
     el.classList.add('is-split');
+    var gap = Math.min(40, 1400 / parts.length); // long book titles must not take forever
     var last = null;
-    split.words.forEach(function (w, i) {
-      var tilt = i % 2 ? 6 : -6;
-      w.style.willChange = 'transform, opacity, filter';
-      last = w.animate([
-        { transform: 'translate3d(0, 70%, 0) rotate(' + tilt + 'deg) scale(0.6)', opacity: 0, filter: 'blur(8px)' },
-        { offset: 0.55, opacity: 1, filter: 'blur(0px)' },
-        { offset: 0.7, transform: 'translate3d(0, -5%, 0) rotate(' + (-tilt / 6) + 'deg) scale(1.04)' },
-        { transform: 'translate3d(0, 0, 0) rotate(0deg) scale(1)', opacity: 1, filter: 'blur(0px)' }
-      ], { duration: 850, delay: (delay || 0) * 1000 + i * 70, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'backwards' });
+    parts.forEach(function (part, i) {
+      part.style.willChange = 'transform, opacity, filter';
+      last = part.animate([
+        { opacity: 0, filter: 'blur(12px)', transform: 'translateY(40%) scale(1.1)', easing: REVEAL_EASE },
+        { offset: 0.5, opacity: 0.7, filter: 'blur(4px)', easing: REVEAL_EASE },
+        { opacity: 1, filter: 'blur(0px)', transform: 'translateY(0) scale(1)' }
+      ], { duration: 1000, delay: (delay || 0) * 1000 + i * gap, fill: 'backwards' });
     });
-    if (last) last.finished.then(function () { split.revert(); }).catch(function () {});
+    if (last) last.finished.then(function () { if (split) split.revert(); else el.style.willChange = ''; }).catch(function () {});
   }
 
   function intro() {
@@ -122,9 +153,9 @@
     splits.forEach(function (el) {
       var rect = el.getBoundingClientRect();
       if (rect.top < window.innerHeight) {
-        popWords(el, headDelay);
+        revealText(el, headDelay);
       } else if (hasGsap && !reduced) {
-        ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { popWords(el, 0); } });
+        ScrollTrigger.create({ trigger: el, start: 'top 88%', once: true, onEnter: function () { revealText(el, 0); } });
       } else {
         el.classList.add('is-split');
       }
