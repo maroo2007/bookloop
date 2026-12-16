@@ -214,34 +214,52 @@ main { padding-top: 84px; min-height: 70vh; }
 .container-loop { max-width: 1280px; margin-inline: auto; padding-inline: clamp(16px, 3vw, 40px); }
 
 /* Colour slabs ----------------------------------------------------------
-   The rounded colour and its blobs live on ::before, behind the content. The slab itself only
-   clips with a plain rectangle, which the GPU does for free; a rounded clip around animated
-   content (3D canvas, moving cards) made Chrome redraw each slab off screen every frame. */
+   A flat colour with two soft layers of its lighter tint flowing over it in opposite directions:
+   hills at the bottom (::before) and lobes at the top (.slab-lobes, added by app.js). The art is
+   small pictures with feathered edges (img/flow), so the two tones melt into each other. Each
+   layer is two screens wide, holds the same shapes twice and slides by one screen, so it loops
+   without a jump; only translate and scale change, so nothing is redrawn while it moves.
+   The slab clips with a plain rectangle, which the GPU does for free. A rounded clip around moving
+   content made Chrome redraw each slab off screen every frame, so ::after paints the page's white
+   over the four corners instead. */
 .slab {
-  --slab-bg: var(--lime); --slab-blobs: url("../img/blobs/lime.png");
+  --slab-bg: var(--lime);
   position: relative; isolation: isolate; overflow: hidden;
   margin: 0 var(--gutter) var(--gutter);
   padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 64px);
+  background: var(--slab-bg);
 }
-.slab::before {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-  border-radius: var(--radius-slab);
-  background: var(--slab-blobs) center / cover no-repeat, var(--slab-bg);
+.slab::before, .slab-lobes {
+  content: ""; display: block; position: absolute; z-index: -1; left: 0; width: 200vw; pointer-events: none;
+  background: var(--hills) 0 0 / 100% 100% no-repeat;
 }
-.slab.no-blobs::before { background-image: none; }
-.slab-lime   { --slab-bg: var(--lime);  --slab-blobs: url("../img/blobs/lime.png"); }
-.slab-sky    { --slab-bg: var(--sky);   --slab-blobs: url("../img/blobs/sky.png"); }
-.slab-lilac  { --slab-bg: var(--lilac); --slab-blobs: url("../img/blobs/lilac.png"); }
-.slab-pink   { --slab-bg: var(--pink);  --slab-blobs: url("../img/blobs/pink.png"); }
-.slab-coral  { --slab-bg: var(--coral); --slab-blobs: url("../img/blobs/coral.png"); }
-.slab-sun    { --slab-bg: var(--sun);   --slab-blobs: url("../img/blobs/sun.png"); }
-.slab-navy   { --slab-bg: var(--navy);  --slab-blobs: url("../img/blobs/navy.png"); color: #fff; }
-.slab-pale-lime  { --slab-bg: var(--lime-pale);  --slab-blobs: url("../img/blobs/pale-lime.png"); }
-.slab-pale-sky   { --slab-bg: var(--sky-pale);   --slab-blobs: url("../img/blobs/pale-sky.png"); }
-.slab-pale-lilac { --slab-bg: var(--lilac-pale); --slab-blobs: url("../img/blobs/pale-lilac.png"); }
-.slab-pale-pink  { --slab-bg: var(--pink-pale);  --slab-blobs: url("../img/blobs/pale-pink.png"); }
+.slab::before { bottom: -1px; height: min(66%, 900px); transform-origin: bottom; }
+.slab-lobes { top: 0; height: min(66%, 800px); background-image: var(--lobes); transform-origin: top; }
+.slab::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  border-radius: var(--radius-slab); box-shadow: 0 0 0 var(--radius-slab) var(--paper);
+}
+.slab-lime { --slab-bg: var(--lime); --hills: url("../img/flow/lime-hills.webp"); --lobes: url("../img/flow/lime-lobes.webp"); }
+.slab-sky { --slab-bg: var(--sky); --hills: url("../img/flow/sky-hills.webp"); --lobes: url("../img/flow/sky-lobes.webp"); }
+.slab-lilac { --slab-bg: var(--lilac); --hills: url("../img/flow/lilac-hills.webp"); --lobes: url("../img/flow/lilac-lobes.webp"); }
+.slab-pink { --slab-bg: var(--pink); --hills: url("../img/flow/pink-hills.webp"); --lobes: url("../img/flow/pink-lobes.webp"); }
+.slab-coral { --slab-bg: var(--coral); --hills: url("../img/flow/coral-hills.webp"); --lobes: url("../img/flow/coral-lobes.webp"); }
+.slab-sun { --slab-bg: var(--sun); --hills: url("../img/flow/sun-hills.webp"); --lobes: url("../img/flow/sun-lobes.webp"); }
+.slab-navy { --slab-bg: var(--navy); --hills: url("../img/flow/navy-hills.webp"); --lobes: url("../img/flow/navy-lobes.webp"); color: #fff; }
+.slab-pale-lime { --slab-bg: var(--lime-pale); --hills: url("../img/flow/pale-lime-hills.webp"); --lobes: url("../img/flow/pale-lime-lobes.webp"); }
+.slab-pale-sky { --slab-bg: var(--sky-pale); --hills: url("../img/flow/pale-sky-hills.webp"); --lobes: url("../img/flow/pale-sky-lobes.webp"); }
+.slab-pale-lilac { --slab-bg: var(--lilac-pale); --hills: url("../img/flow/pale-lilac-hills.webp"); --lobes: url("../img/flow/pale-lilac-lobes.webp"); }
+.slab-pale-pink { --slab-bg: var(--pink-pale); --hills: url("../img/flow/pale-pink-hills.webp"); --lobes: url("../img/flow/pale-pink-lobes.webp"); }
 .slab-navy .hand, .slab-navy .hand-note { color: var(--lime); }
 .slab-navy a:not(.btn-loop):not(.pill) { color: #fff; }
+:root { --flow: 1; }
+@media (min-width: 768px) { :root { --flow: 1.6; } }  /* wider screens: further to travel, so more time */
+@media (min-width: 992px) { :root { --flow: 2.3; } }
+@media (prefers-reduced-motion: no-preference) {
+  .slab::before, .latest::before { animation: wave-flow calc(10s * var(--flow)) linear infinite reverse, blob-breathe 4.2s ease-in-out infinite alternate; }
+  .slab-lobes { animation: wave-flow calc(13s * var(--flow)) linear infinite, blob-breathe 5.1s ease-in-out -2s infinite alternate; }
+  .is-still::before, .is-still::after, .is-still > .slab-lobes { animation-play-state: paused !important; } /* off screen */
+}
 
 /* Page header slab used on inner pages */
 .page-head { display: grid; gap: .9rem; padding-block: clamp(30px, 5vw, 64px) clamp(26px, 4vw, 52px); }
@@ -743,37 +761,17 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
    colours run from edge to edge and each one pours into the next along a moving wave.
    A wave is a small strip (::after) twice as wide as the screen, in the colour of the section
    above it: every blob picture ends in one flat tint, so the two join without a line. Only the
-   strip moves, with translate and scale, so the page itself is never redrawn.
-   The blobs inside each colour move too: hills at the bottom (::before) and lobes at the top
-   (.slab-lobes, added by app.js) flow in opposite directions, like a lava lamp. */
-/* (layers for phones only) */
-.slab-lobes { display: none; }
+   strip moves, with translate and scale, so the page itself is never redrawn. */
 @media (max-width: 991.98px) {
   :root { --wave: clamp(54px, 14vw, 96px); --side: clamp(24px, 5vw, 64px); }
   main > .slab, .site-footer .slab { padding-inline: var(--side); }
   main > .slab { margin: 0; padding-bottom: calc(clamp(28px, 5vw, 72px) + var(--wave) * .4); }
-  /* The flat colour is on the section itself (from 4px down, see below), the blobs are layers. */
+  /* The flat colour starts 4px down, under the strip (see below). */
   main > .slab, .site-footer .slab { background: linear-gradient(var(--slab-bg) 0 0) 0 4px no-repeat; }
   main > .slab:first-child { background-position: 0 0; }
-  main > .slab::before, .site-footer .slab::before, main > .latest::before {
-    content: ""; position: absolute; z-index: -1; inset: auto auto -1px 0; width: 200vw; height: min(66%, 900px); border-radius: 0;
-    background: var(--hills) 0 0 / 100% 100% no-repeat; transform-origin: bottom;
-  }
-  .slab-lobes {
-    display: block; position: absolute; z-index: -1; left: 0; top: 3px; width: 200vw; height: min(62%, 760px); pointer-events: none;
-    background: var(--lobes) 0 0 / 100% 100% no-repeat; transform-origin: top;
-  }
-  .slab-lime { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23dcf97a' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23dcf97a' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-sky { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%238fe6f9' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%238fe6f9' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-lilac { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23dacbff' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23dacbff' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-pink { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ffbde8' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ffbde8' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-coral { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ff7d6f' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ff7d6f' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-sun { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ffd36e' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23ffd36e' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-navy { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2336318a' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%2336318a' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-pale-lime, .latest { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23f5fdd5' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23f5fdd5' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-pale-pink { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23fff0fa' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23fff0fa' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-pale-sky { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23e4f9fe' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23e4f9fe' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
-  .slab-pale-lilac { --hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f3ff' d='M0 448C17 466 33 444 50 418S83 367 100 360 133 362 150 357 183 327 200 279 233 164 250 123 283 75 300 113 333 230 350 301 383 431 400 448 433 444 450 418 483 367 500 360 533 362 550 357 583 327 600 279 633 164 650 123 683 75 700 113 733 230 750 301 783 431 800 448V1000H0Z'/%3E%3C/svg%3E"); --lobes: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 1000' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f3ff' d='M215 0C250 190 170 250 165 420C160 640 270 760 318 660C362 560 300 500 352 330C385 200 350 120 372 0ZM62 560C118 560 128 660 112 760C98 850 20 850 14 750C8 660 18 560 62 560ZM615 0C650 190 570 250 565 420C560 640 670 760 718 660C762 560 700 500 752 330C785 200 750 120 772 0ZM462 560C518 560 528 660 512 760C498 850 420 850 414 750C408 660 418 560 462 560Z'/%3E%3C/svg%3E"); }
+  main > .slab::after { content: none; }
+  .slab-lobes { top: 3px; }
+  main > .slab:first-child > .slab-lobes { top: 0; } /* nothing above it to hide the edge */
 
   /* The first colour starts at the very top, behind the floating buttons. */
   main > .slab:first-child { margin-top: -84px; padding-top: calc(84px + clamp(24px, 5vw, 60px)); }
@@ -783,7 +781,7 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
      strip, so no hairline can show at the join. */
   main > .slab + .slab::after, main > .latest + .slab::after, main > .ribbons + .slab::after, .site-footer .slab::after,
   main > .latest::after, main > .slab:has(+ .container-loop)::after {
-    content: ""; position: absolute; z-index: -1; left: 0; top: 0; width: 200vw; height: var(--wave);
+    content: ""; position: absolute; z-index: -1; inset: 0 auto auto 0; width: 200vw; height: var(--wave); border-radius: 0; box-shadow: none;
     background: var(--drip) 0 0 / 100% 100% no-repeat; transform-origin: top; will-change: translate, scale;
   }
   main > .slab + .slab, main > .latest + .slab, .site-footer { margin-top: -2px; }
@@ -801,14 +799,15 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
   main > .slab-pale-lilac + * { --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f7f3ff' d='M0 36.5C16.7 43.5 33.3 47.6 50 48.1S83.3 45.8 100 43.5 133.3 39.8 150 39.4 183.3 38.9 200 36.5 233.3 28.8 250 22.6 283.3 9.8 300 7.5 333.3 7.7 350 13.9 383.3 29.5 400 36.5 433.3 47.6 450 48.1 483.3 45.8 500 43.5 533.3 39.8 550 39.4 583.3 38.9 600 36.5 633.3 28.8 650 22.6 683.3 9.8 700 7.5 733.3 7.7 750 13.9 783.3 29.5 800 36.5V0H0Z'/%3E%3C/svg%3E"); }
   main > .latest + * { --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60' preserveAspectRatio='none'%3E%3Cpath fill='%23f5fdd5' d='M0 36.5C16.7 43.5 33.3 47.6 50 48.1S83.3 45.8 100 43.5 133.3 39.8 150 39.4 183.3 38.9 200 36.5 233.3 28.8 250 22.6 283.3 9.8 300 7.5 333.3 7.7 350 13.9 383.3 29.5 400 36.5 433.3 47.6 450 48.1 483.3 45.8 500 43.5 533.3 39.8 550 39.4 583.3 38.9 600 36.5 633.3 28.8 650 22.6 683.3 9.8 700 7.5 733.3 7.7 750 13.9 783.3 29.5 800 36.5V0H0Z'/%3E%3C/svg%3E"); }
 
-  /* Latest books has one flat colour, at the top, so its wave rises over the hero (and its 3D books). */
-  main > .latest { --edge: var(--side); position: relative; isolation: isolate; overflow: hidden; margin-top: calc(-1 * var(--wave)); padding-block: calc(var(--wave) + 1.4rem) 2.6rem !important;
-    background: linear-gradient(var(--lime-pale) 0 0) 0 calc(var(--wave) - 2px) no-repeat; }
-  main > .slab + .latest::after { --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60' preserveAspectRatio='none'%3E%3Cpath fill='%23ecfcb4' d='M0 23.5C16.7 16.5 33.3 12.4 50 11.9S83.3 14.2 100 16.5 133.3 20.2 150 20.6 183.3 21.1 200 23.5 233.3 31.2 250 37.4 283.3 50.2 300 52.5 333.3 52.3 350 46.1 383.3 30.5 400 23.5 433.3 12.4 450 11.9 483.3 14.2 500 16.5 533.3 20.2 550 20.6 583.3 21.1 600 23.5 633.3 31.2 650 37.4 683.3 50.2 700 52.5 733.3 52.3 750 46.1 783.3 30.5 800 23.5V60H0Z'/%3E%3C/svg%3E"); transform-origin: bottom; }
+  /* The hero and Latest books are two greens, so there is no wave between them: the first melts
+     into the second, and the hero's 3D books sink into that mist. */
+  main > .latest { --edge: var(--side); --melt: calc(var(--wave) * 2); position: relative; isolation: isolate; overflow: hidden;
+    margin-top: calc(-1 * var(--melt)); padding-block: calc(var(--melt) + .6rem) 2.6rem !important;
+    background: linear-gradient(var(--lime-pale) 0 0) 0 calc(var(--melt) - 2px) no-repeat; }
+  main > .latest::before { content: ""; position: absolute; z-index: -1; left: 0; bottom: -1px; width: 200vw; height: min(66%, 900px);
+    background: url("../img/flow/pale-lime-hills.webp") 0 0 / 100% 100% no-repeat; transform-origin: bottom; }
+  main > .slab + .latest::after { height: var(--melt); background-image: url("../img/flow/melt-lime.webp"); transform-origin: bottom; }
 
-  .latest > .slab-lobes { display: none; } /* they would show above its wave */
-
-  main > .slab:first-child > .slab-lobes { top: 0; } /* nothing above it to hide the edge */
   /* Inner pages: the white content rises over the end of the coloured header. */
   main > .slab:has(+ .container-loop) { padding-bottom: calc(clamp(28px, 5vw, 72px) + var(--wave)); }
   main > .slab:has(+ .container-loop)::after { --drip: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 60' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 23.5C16.7 16.5 33.3 12.4 50 11.9S83.3 14.2 100 16.5 133.3 20.2 150 20.6 183.3 21.1 200 23.5 233.3 31.2 250 37.4 283.3 50.2 300 52.5 333.3 52.3 350 46.1 383.3 30.5 400 23.5 433.3 12.4 450 11.9 483.3 14.2 500 16.5 533.3 20.2 550 20.6 583.3 21.1 600 23.5 633.3 31.2 650 37.4 683.3 50.2 700 52.5 733.3 52.3 750 46.1 783.3 30.5 800 23.5V60H0Z'/%3E%3C/svg%3E"); top: auto; bottom: -1px; transform-origin: bottom; }
@@ -825,16 +824,12 @@ html.is-arriving .curtain-mark { opacity: 1; transform: translate(-50%, -50%) sc
   main > .slab:has(+ .ribbons) { padding-bottom: calc(70px + var(--wave) * .4); }
   main > .ribbons + .slab, main:has(> .ribbons:last-child) + .site-footer .slab { padding-top: calc(76px + var(--wave)); }
 
-  main > .hero { padding-bottom: calc(300px + var(--wave)); }
+  main > .hero { padding-bottom: calc(300px + var(--wave) * 1.6); }
   .hero-canvas canvas { border-radius: 0; }
 }
 @media (max-width: 991.98px) and (prefers-reduced-motion: no-preference) {
-  main > .slab::after, main > .latest::after, .site-footer .slab::after { animation: wave-flow 5.5s linear infinite, wave-breathe 2.3s ease-in-out infinite alternate; }
-  main > :nth-child(even)::after { animation-duration: 7s, 2.8s; animation-direction: reverse, alternate; }
-  main > .slab::before, main > .latest::before, .site-footer .slab::before { animation: wave-flow 10s linear infinite reverse, blob-breathe 4.2s ease-in-out infinite alternate; }
-  .slab-lobes { animation: wave-flow 13s linear infinite, blob-breathe 5.1s ease-in-out -2s infinite alternate; }
-  main > .is-still::before, main > .is-still::after, .site-footer .is-still::before, .site-footer .is-still::after,
-  .is-still > .slab-lobes { animation-play-state: paused; } /* off screen */
+  main > .slab::after, main > .latest::after, .site-footer .slab::after { animation: wave-flow calc(5.5s * var(--flow)) linear infinite, wave-breathe 2.3s ease-in-out infinite alternate; }
+  main > :nth-child(even)::after { animation-duration: calc(7s * var(--flow)), 2.8s; animation-direction: reverse, alternate; }
 }
 @keyframes wave-flow { to { translate: -100vw 0; } }
 @keyframes wave-breathe { from { scale: 1 1; } to { scale: 1 .64; } }

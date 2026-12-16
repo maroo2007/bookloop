@@ -292,18 +292,18 @@
     new IntersectionObserver(function (e) { ribbons.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(ribbons);
   }
 
-  // Phones: a second layer of blobs for each colour section (hidden on desktop, see app.css).
-  document.querySelectorAll('main > .slab, main > .latest, .site-footer .slab').forEach(function (el) {
+  // A second moving layer for each colour section (see "Colour slabs" in app.css).
+  document.querySelectorAll('.slab').forEach(function (el) {
     var lobes = document.createElement('i');
     lobes.className = 'slab-lobes';
     lobes.setAttribute('aria-hidden', 'true');
     el.appendChild(lobes);
   });
 
-  // Phones: the waves between sections only move while they are on (or near) the screen.
+  // The colours (and the waves between sections on phones) only move while they are on (or near) the screen.
   if (window.IntersectionObserver && !reduced) {
     var waves = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-still', !e.isIntersecting); }); }, { rootMargin: '150px' });
-    document.querySelectorAll('main > .slab, main > .latest, .site-footer .slab').forEach(function (el) { waves.observe(el); });
+    document.querySelectorAll('.slab, .latest').forEach(function (el) { waves.observe(el); });
   }
 
   // Mobile search opens focused.
