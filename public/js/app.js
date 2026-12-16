@@ -52,12 +52,13 @@
       return 0.05;
     }
     var tl = gsap.timeline({ onComplete: function () {
-      html.classList.remove('is-arriving');
+      html.classList.remove('is-arriving', 'is-lifting');
       gsap.set([fill, mark], { clearProps: 'all' });
       setTimeout(settle, 900); // after the headings have popped in
     } });
     tl.to(mark, { scale: 0.7, opacity: 0, duration: 0.3, ease: 'power2.in' }, 0.1)
       .fromTo(fill, { y: 0, yPercent: 0 }, { yPercent: -118, duration: 0.8, ease: 'expo.inOut' }, 0.15);
+    setTimeout(function () { html.classList.add('is-lifting'); }, 250); // the hero books start flying in
     return 0.45; // headings start while the curtain is still lifting
   }
 

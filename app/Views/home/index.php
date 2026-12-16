@@ -2,11 +2,30 @@
 /** @var \App\Models\Book[] $latest */
 $isStudent = $user && !$user->isAdmin();
 $heroData = array_map(fn($b) => ['title' => $b->title, 'author' => $b->author, 'code' => $b->courseCode, 'tint' => tint_for($b->courseCode)], $heroBooks);
+while (count($heroData) < 3) { // nothing listed yet: plain sample jackets
+    $heroData[] = [
+        ['title' => 'Your next course book', 'author' => 'Listed by a student', 'code' => 'CS201', 'tint' => 'sky'],
+        ['title' => 'Last term, still good', 'author' => 'BookLoop', 'code' => 'MATH101', 'tint' => 'lilac'],
+        ['title' => 'Free to a good home', 'author' => 'BookLoop', 'code' => 'PHY102', 'tint' => 'coral'],
+    ][count($heroData)];
+}
+$heroData = array_slice($heroData, 0, 5);
+// Where each hero book rests, shared by the instant CSS books and the 3D ones:
+// [x, y, tilt x, tilt y, depth]. Desktop x and y are fractions of the canvas from its centre;
+// on phones y is the distance in px from the bottom of the hero.
+$spots = [
+    'desktop' => [[0.157, 0.18, -12, 22, 0.6], [0.357, -0.12, 8, -28, 1], [0.0, -0.36, -20, 40, -1], [0.429, 0.4, 14, -10, -2], [-0.129, 0.42, -8, 30, -3]],
+    'mobile' => [[-0.24, 150, -12, 24, 0], [0.24, 165, 10, -26, 0.8], [0.0, 125, -18, 10, -1.2], [0.36, 120, 14, -10, -2], [-0.36, 130, -8, 30, -3]],
+];
 $floating = array_values(array_filter($latest, fn($b) => $b->photoPath));
 ?>
 <!-- Hero -->
 <section class="slab slab-lime hero" aria-labelledby="hero-title">
-  <div class="hero-canvas" data-hero-3d data-books="<?= e(json_encode($heroData)) ?>" aria-hidden="true"></div>
+  <div class="hero-canvas" data-hero-3d data-books="<?= e(json_encode($heroData)) ?>" data-spots="<?= e(json_encode($spots)) ?>" aria-hidden="true">
+    <div class="book3d-set">
+      <?php foreach ($heroData as $i => $b) { include __DIR__ . '/../partials/book3d.php'; } ?>
+    </div>
+  </div>
   <p class="hand-note hero-aside" aria-hidden="true">Cash on campus. No shipping.</p>
 
   <div class="hero-copy">
@@ -112,7 +131,7 @@ $floating = array_values(array_filter($latest, fn($b) => $b->photoPath));
 </section>
 
 <!-- Passport -->
-<section class="slab slab-navy" aria-labelledby="passport-title">
+<section class="slab slab-navy passport-pin" aria-labelledby="passport-title">
   <div class="passport-show container-loop px-0">
     <div class="copy">
       <p class="hand-note mb-0">its own little history</p>
