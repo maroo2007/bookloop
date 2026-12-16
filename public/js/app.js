@@ -292,6 +292,12 @@
     new IntersectionObserver(function (e) { ribbons.classList.toggle('is-paused', !e[0].isIntersecting); }).observe(ribbons);
   }
 
+  // Phones: the waves between sections only move while they are on (or near) the screen.
+  if (window.IntersectionObserver && !reduced) {
+    var waves = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('is-still', !e.isIntersecting); }); }, { rootMargin: '150px' });
+    document.querySelectorAll('main > .slab, main > .latest, .site-footer .slab').forEach(function (el) { waves.observe(el); });
+  }
+
   // Mobile search opens focused.
   var ms = document.getElementById('mobile-search');
   if (ms) ms.addEventListener('shown.bs.collapse', function () { var i = ms.querySelector('input'); if (i) i.focus(); });
